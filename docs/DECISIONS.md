@@ -106,3 +106,20 @@ was written for this exact question. With that change: dev 115/117 (98%), held-o
 - **What would change it:** a held-out drop below gpt-4o-mini's 94%, or a demo where 1.5 seconds
   per answer matters more than accuracy. Sol stays a one-line switch (`CROSSCHECK_LLM_MODEL`);
   it needs temperature 1, which OpenAI requires for it.
+
+## One page, served by the API (phase 3)
+
+The page is one screen: a question, four examples (one per route, plus one the sources can't answer),
+the answer, and how it got there: the route, the document sections it read, and the SQL with its rows.
+FastAPI serves the built page from `web/dist`, so the app is one process and one container, with no
+CORS. In development Vite forwards `/api` to uvicorn.
+
+- **Browser tests use a fake agent.** They start the real API in the test process, so each test swaps
+  `agent.ask` for canned answers. They check the page and the API contract, not the model; the model
+  is checked by the eval. A live browser run would cost money on every push and fail for reasons that
+  aren't the page.
+- **Errors a user can act on:** a question under 3 or over 300 characters is refused before any model
+  call (422); a model outage is a 502 with "try again in a minute"; a missing key is a 503.
+- **Playwright 1.64**, the same version as Tally's browser tests.
+- **What would change it:** a second screen (history, sign-in) would bring a router; streaming the
+  steps as they happen would make the 5-second wait easier, and is the first UI change worth making.

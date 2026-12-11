@@ -19,6 +19,7 @@ DOCS_DIR = DATA_DIR / "docs"
 VAR_DIR = ROOT / "var"  # generated, gitignored: the database and the vector index
 DB_PATH = Path(os.getenv("CROSSCHECK_DB", VAR_DIR / "nimbus.db"))
 INDEX_DIR = VAR_DIR / "index"
+WEB_DIST = ROOT / "web" / "dist"  # the built UI (npm run build in web/), served by the API
 
 TODAY = "2026-10-30"  # the date the capstone's part 8 results were measured on
 

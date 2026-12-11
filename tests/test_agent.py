@@ -58,6 +58,7 @@ def test_docs_route_never_touches_the_database(fake):
     assert "sql" not in state
     assert state["contexts"] == ["[support_sla.txt | Targets]\nP1: 30 minutes."]
     assert state["sections"] == ["support_sla.txt | Targets"]
+    assert state["sources"] == [{"file": "support_sla.txt", "section": "Targets", "text": "P1: 30 minutes."}]
 
 
 def test_sql_route_skips_the_documents(fake):

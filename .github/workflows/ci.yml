@@ -14,10 +14,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      # The page: format, types, build. The build (web/dist) is what the browser tests open.
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - run: pnpm format:check
+        working-directory: web
+      - run: pnpm build
+        working-directory: web
+
+      # The API, the pipeline and the page in a browser. No test calls OpenAI.
       - uses: astral-sh/setup-uv@v10.4.2 # no moving major tag is published
         with:
           enable-cache: true
       - run: uv sync --locked
+      - run: uv run playwright install --with-deps chromium
       - run: uv run ruff format --check
       - run: uv run ruff check
       - run: uv run pytest
