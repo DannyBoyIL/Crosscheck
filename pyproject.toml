@@ -5,8 +5,17 @@ description = "RAG + SQL that shows its work: answers from a company's documents
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
+    "langgraph>=1.2,<2",
+    "llama-index-core>=0.14,<0.15",
+    "llama-index-embeddings-openai>=0.8.0",
+    "llama-index-llms-openai>=0.9.1",
+    "openai>=1.100,<2",
+    "python-dotenv>=1.2.4",
     "uvicorn>=0.30",
 ]
+
+[project.scripts]
+crosscheck = "crosscheck.cli:main"
 
 [dependency-groups]
 dev = [
@@ -25,7 +34,11 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"]  # "a b c".split() reads better than a list of quoted words
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+"src/crosscheck/database.py" = ["E501"]  # SQL schema and views, commented column by column
