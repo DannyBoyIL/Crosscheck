@@ -1,0 +1,127 @@
+{
+  "_about": "The capstone's 'both' questions with hand-written reference queries on the raw tables. A: the 10 held-out questions the DB views were designed from (capstone with views: 27/30 right over 3 runs). B: 8 questions written after the views (capstone: 19/24). Any reference value counts as right. view_check: the same answer through the views, must equal the reference.",
+  "A": [
+    {
+      "question": "How many annual subscribers are still inside the window for a pro-rata refund today?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND billing_cycle = 'annual' AND CAST(julianday((SELECT today FROM clock)) - julianday(start_date) AS INT) % 365 <= 30"
+      ],
+      "view_check": "SELECT COUNT(*) FROM subscription_dates WHERE in_annual_refund_window"
+    },
+    {
+      "question": "How many customers are overdue long enough that their account should be suspended?",
+      "references": [
+        "SELECT COUNT(DISTINCT customer_id) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 45"
+      ],
+      "view_check": "SELECT COUNT(DISTINCT customer_id) FROM invoice_aging WHERE account_effect = 'suspended'"
+    },
+    {
+      "question": "How many tickets were filed by customers who don't get live chat?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE plan_id = 1"
+      ],
+      "view_check": "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) JOIN plan_features USING(plan_id) WHERE NOT live_chat"
+    },
+    {
+      "question": "How many active customers are allowed to phone support?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 4"
+      ],
+      "view_check": "SELECT COUNT(*) FROM subscriptions JOIN plan_features USING(plan_id) WHERE status = 'active' AND phone_support"
+    },
+    {
+      "question": "How many active customers can use single sign-on?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+      ],
+      "view_check": "SELECT COUNT(*) FROM subscriptions JOIN plan_features USING(plan_id) WHERE status = 'active' AND sso"
+    },
+    {
+      "question": "How many P1 tickets came from customers whose P1 response clock runs 24/7?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE plan_id IN (3, 4) AND priority = 'P1'"
+      ],
+      "view_check": "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) JOIN plan_features USING(plan_id) WHERE priority = 'P1' AND p1_target_24x7"
+    },
+    {
+      "question": "How many closed tickets got a survey score bad enough to trigger a team lead review?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets WHERE status = 'closed' AND csat IN (1, 2)"
+      ],
+      "view_check": "SELECT COUNT(*) FROM ticket_sla WHERE status = 'closed' AND needs_team_lead_review"
+    },
+    {
+      "question": "Did support meet its quarterly satisfaction goal in Q2 2026?",
+      "references": [
+        "SELECT CASE WHEN AVG(csat) >= 4.2 THEN 'Yes' ELSE 'No' END FROM tickets WHERE opened_at >= '2026-04-01' AND opened_at < '2026-07-01'"
+      ],
+      "view_check": "SELECT CASE WHEN AVG(csat) >= 4.2 THEN 'Yes' ELSE 'No' END FROM ticket_sla WHERE opened_at >= '2026-04-01' AND opened_at < '2026-07-01'"
+    },
+    {
+      "question": "How many active customers can't use scheduled reports at all?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 1"
+      ],
+      "view_check": "SELECT COUNT(*) FROM subscriptions JOIN plan_features USING(plan_id) WHERE status = 'active' AND NOT scheduled_reports"
+    },
+    {
+      "question": "How many cancelled customers have had their data permanently deleted by now?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'cancelled' AND julianday(end_date) + 30 < julianday((SELECT today FROM clock))",
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'cancelled' AND julianday(end_date) + 30 < julianday((SELECT today FROM clock))"
+      ],
+      "view_check": "SELECT COUNT(*) FROM subscription_dates WHERE data_deleted"
+    }
+  ],
+  "B": [
+    {
+      "question": "How many active customers can set up threshold alerts on their metrics?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+      ]
+    },
+    {
+      "question": "How many active customers have an audit log?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 4"
+      ]
+    },
+    {
+      "question": "How many annual subscriptions renew in November 2026?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND billing_cycle = 'annual' AND strftime('%m', start_date) = '11' AND start_date < '2026-11-01'"
+      ]
+    },
+    {
+      "question": "How many customers have an account that is read-only right now because of unpaid invoices?",
+      "references": [
+        "SELECT COUNT(DISTINCT customer_id) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 14 AND julianday((SELECT today FROM clock)) - julianday(due_date) <= 45"
+      ]
+    },
+    {
+      "question": "How many P2 tickets missed their first response target?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE priority = 'P2' AND first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+      ]
+    },
+    {
+      "question": "How many tickets in total were escalated to the duty manager?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+      ]
+    },
+    {
+      "question": "How many active customers keep their query history for at least a year?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3)",
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3, 4)"
+      ]
+    },
+    {
+      "question": "What is the total overdue amount on accounts that are read-only or suspended?",
+      "references": [
+        "SELECT SUM(amount_usd) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 14"
+      ]
+    }
+  ]
+}

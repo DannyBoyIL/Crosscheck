@@ -1,0 +1,90 @@
+Nimbus Analytics Ltd. | Pricing, Billing and Refund Policy
+
+PRICING, BILLING AND REFUND POLICY
+Document type: policy
+Effective date: 2026-03-01
+
+1 Scope
+This policy applies to all Nimbus Analytics subscriptions purchased directly from Nimbus
+Analytics Ltd. Subscriptions bought through a reseller follow the reseller's terms.
+Where this policy and a signed Enterprise order form disagree, the order form wins.
+
+2 Plans and list prices
+2.1 Plan overview
+Nimbus Analytics is sold in four plans. Starter costs 29 USD per month and allows up to
+3 seats. Team costs 99 USD per month and allows up to 10 seats. Business costs 399 USD
+per month and allows up to 50 seats. Enterprise is priced per contract; the reference
+list price used for internal reporting is 1,500 USD per month, with unlimited seats.
+2.2 Annual billing
+Every plan except Enterprise can be billed monthly or annually. Annual billing costs ten
+times the monthly price, so customers get two months free. Enterprise contracts are
+always annual.
+2.3 Extra seats
+Seats above the plan limit are not sold individually. A customer who needs more seats
+must move to the next plan. The only exception is Enterprise, which has no seat limit.
+2.4 Usage add-ons
+Extra compute credits for scheduled reports are sold in packs of 1,000 credits for 49
+USD. Add-on packs expire 12 months after purchase and are never refunded.
+
+3 Invoices and payment
+3.1 Payment terms
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 1 of 3
+
+Nimbus Analytics Ltd. | Pricing, Billing and Refund Policy
+
+Monthly plans are charged to a credit card on the same day each month. Annual Business
+and Enterprise plans may pay by bank transfer with net 30 payment terms. All prices
+exclude VAT and sales tax.
+3.2 Overdue invoices
+An invoice is overdue when it is unpaid 7 days after its due date. After 14 days overdue
+the account becomes read-only: users can view dashboards but cannot edit them or run
+scheduled reports. After 45 days overdue the account is suspended and the customer
+success team is notified.
+3.3 Failed card payments
+When a card payment fails, Nimbus retries the charge after 1, 3 and 5 days. Account
+owners receive an email after each failed attempt.
+
+4 Refunds
+4.1 Monthly plans
+New customers on a monthly plan can request a full refund within 14 days of their first
+payment. Later monthly payments are not refunded; the customer can cancel at any time
+and keeps access until the end of the paid month.
+4.2 Annual plans
+Annual plans can be refunded pro rata within 30 days of the start or renewal date. A 10
+percent administration fee is deducted from the refunded amount. After 30 days, annual
+plans are not refundable.
+4.3 What is never refunded
+Usage add-on packs, professional services days that were already delivered, and any
+period during which the account was suspended for non-payment are never refunded.
+4.4 Service credits instead of refunds
+If Nimbus misses an uptime or support target, the customer receives service credits as
+described in the Support and SLA policy, not a cash refund. Credits are applied to the
+next invoice.
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 2 of 3
+
+Nimbus Analytics Ltd. | Pricing, Billing and Refund Policy
+
+4.5 How to request a refund
+Refunds are requested by the account owner through a billing ticket. The billing team
+answers within 2 business days, and approved refunds reach the original payment method
+within 10 business days.
+
+5 Plan changes
+5.1 Upgrades
+Upgrades take effect immediately. The price difference for the rest of the billing
+period is charged pro rata on the same day.
+5.2 Downgrades
+Downgrades take effect at the end of the current billing period. If the customer has
+more seats or connectors than the lower plan allows, they must remove the extras before
+the downgrade date, otherwise the downgrade is cancelled.
+5.3 Cancellation
+Cancelled accounts stay readable until the end of the paid period. Data is then kept for
+30 days and permanently deleted afterwards.
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 3 of 3
+

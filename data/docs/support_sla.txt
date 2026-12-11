@@ -1,0 +1,83 @@
+Nimbus Analytics Ltd. | Support and Service Level Agreement
+
+SUPPORT AND SERVICE LEVEL AGREEMENT
+Document type: sla
+Effective date: 2026-01-15
+
+1 Support channels
+All plans can open tickets in the in-app help center or by email to
+support@nimbus.example. Live chat is available to Team, Business and Enterprise
+customers during business hours. Phone support is available only to Enterprise
+customers. Business hours are Monday to Friday, 08:00 to 18:00 in the customer's region,
+CET for the EU region and US Eastern time for the US region.
+
+2 Ticket priorities
+2.1 Priority definitions
+Every ticket gets one of four priorities. P1 means the platform is down or data is being
+lost for many users, with no workaround. P2 means a major feature is broken, such as
+scheduled reports or a data connector, and there is no reasonable workaround. P3 means a
+feature is partly broken or slow and a workaround exists. P4 covers questions, how-to
+requests and feature requests.
+2.2 Who sets the priority
+The customer proposes a priority when opening the ticket. The support engineer may
+change it within the first response if it does not match the definitions; a downgraded
+P1 is always reviewed by the duty manager.
+
+3 First response targets
+3.1 Targets by plan
+The first response target is the time from ticket creation to the first reply by a human
+engineer. Automated acknowledgements do not count. For P1 tickets the target is 15
+minutes on Enterprise, 30 minutes on Business, 4 hours on Team and 8 hours on Starter.
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 1 of 3
+
+Nimbus Analytics Ltd. | Support and Service Level Agreement
+
+For P2 tickets the target is 1 hour on Enterprise, 2 hours on Business, 8 hours on Team
+and 24 hours on Starter. For P3 tickets the target is 4 hours on Enterprise, 8 hours on
+Business, 24 hours on Team and 48 hours on Starter. P4 tickets have a target of 2
+business days on every plan.
+3.2 Business hours versus round the clock
+Enterprise and Business P1 targets run 24 hours a day, 7 days a week. All other targets
+are counted in business hours only.
+3.3 Resolution
+Nimbus does not promise a resolution time, because many issues depend on the customer's
+own systems. P1 tickets receive an update at least every hour until resolved.
+
+4 Escalation
+If a first response target is missed, the ticket is escalated automatically to the duty
+manager. Enterprise customers can also escalate directly to their named technical
+account manager. Business customers can request an escalation through live chat.
+Repeated misses for the same customer in one month trigger a review by the head of
+support.
+
+5 Uptime commitment
+5.1 Uptime targets
+Nimbus commits to 99.95 percent monthly uptime for Enterprise and 99.9 percent for
+Business. Starter and Team plans have no uptime commitment. Uptime excludes scheduled
+maintenance announced at least 72 hours in advance, which is limited to 4 hours per
+month.
+5.2 Service credits
+For each full 0.1 percentage point of uptime below the target, the customer receives a
+credit of 10 percent of that month's subscription fee, up to a maximum of 50 percent.
+Missing a P1 first response target on Business or Enterprise earns a credit of 5 percent
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 2 of 3
+
+Nimbus Analytics Ltd. | Support and Service Level Agreement
+
+of the monthly fee per missed ticket, also counted toward the 50 percent cap.
+5.3 Claiming credits
+Credits must be claimed through a billing ticket within 30 days after the end of the
+affected month. Credits are not paid out in cash and expire if the account is cancelled.
+
+6 Customer satisfaction
+After a ticket is closed the requester receives a one-question survey with a score from
+1 to 5. Scores of 1 or 2 are reviewed by a team lead within 3 business days. The support
+team target is an average satisfaction score of at least 4.2 per quarter.
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 3 of 3
+

@@ -1,0 +1,87 @@
+Nimbus Analytics Ltd. | Product Handbook
+
+PRODUCT HANDBOOK
+Document type: handbook
+Effective date: 2026-06-10
+
+1 What Nimbus Analytics does
+Nimbus Analytics is a cloud business intelligence product. Teams connect their data
+sources, build dashboards, and send scheduled reports by email or Slack. Customers
+choose the EU region, hosted in Frankfurt, or the US region, hosted in Virginia, when
+they sign up; data never leaves the chosen region.
+
+2 Data connectors
+2.1 Supported sources
+Nimbus ships native connectors for PostgreSQL, MySQL, Snowflake, BigQuery, Salesforce
+and CSV upload. Starter accounts can use 2 connectors, Team accounts 5 connectors, and
+Business and Enterprise accounts an unlimited number.
+2.2 Sync frequency
+Connectors sync every 24 hours on Starter, every hour on Team, and every 15 minutes on
+Business and Enterprise. Enterprise customers can also trigger a sync through the API.
+2.3 Dataset size
+A single dataset can hold up to 1 million rows on Starter, 10 million rows on Team and
+100 million rows on Business. Enterprise limits are set per contract.
+2.4 Common connector problems
+Most connector tickets are caused by expired credentials or firewall rules. The
+customer's database must allow connections from the Nimbus IP addresses of their region,
+which are listed in the admin panel under Network.
+
+3 Dashboards and reports
+3.1 Dashboards
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 1 of 3
+
+Nimbus Analytics Ltd. | Product Handbook
+
+Every plan includes unlimited dashboards. Dashboards can be shared with users in the
+same account; public links are available on Team and above and can be protected with a
+password.
+3.2 Scheduled reports
+Scheduled reports are available on Team, Business and Enterprise. Each scheduled run
+uses compute credits: Team includes 2,000 credits per month, Business 10,000 and
+Enterprise 50,000. Extra credits are bought as add-on packs.
+3.3 Alerts
+Business and Enterprise customers can set threshold alerts on any metric, delivered by
+email, Slack or webhook.
+
+4 Security and administration
+4.1 Single sign-on
+SAML single sign-on is available on Business and Enterprise. SCIM user provisioning is
+available on Enterprise only.
+4.2 Audit log
+Enterprise accounts have an audit log of every login, permission change and export, kept
+for 2 years.
+4.3 Roles
+Each account has one owner. Admins manage users and connectors, editors build
+dashboards, and viewers can only look at dashboards shared with them. Viewers do not
+count as seats on Business and Enterprise plans.
+
+5 Data retention
+Query history and cached results are kept for 90 days on Starter, 1 year on Team and 3
+years on Business. Enterprise retention is set per contract. When an account is
+cancelled, all data is deleted 30 days after the end of the paid period.
+
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 2 of 3
+
+Nimbus Analytics Ltd. | Product Handbook
+
+6 API
+6.1 Rate limits
+The REST API is available on all plans. The rate limit is 60 requests per minute on
+Starter, 300 on Team, 1,000 on Business and 5,000 on Enterprise. Requests above the
+limit receive HTTP status 429.
+6.2 API keys
+API keys are created by admins and can be scoped to read-only access. Keys that have not
+been used for 180 days are disabled automatically.
+
+7 Onboarding
+New Business customers get two onboarding calls with a solutions engineer. Enterprise
+customers get a dedicated onboarding project of up to 10 professional services days.
+Starter and Team customers are onboarded through the self-service academy.
+
+CONFIDENTIAL - for customers and staff of Nimbus Analytics only
+(c) 2026 Nimbus Analytics Ltd. All rights reserved.   Page 3 of 3
+
