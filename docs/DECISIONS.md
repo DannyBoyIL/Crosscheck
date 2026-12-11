@@ -1,0 +1,101 @@
+# Decisions
+
+The choices that shape Crosscheck, why they were made, and what would change them. Newest last. The
+point is to come back months later and remember the reasoning without redoing it.
+
+## Built from the Advanced RAG capstone, libraries kept (phase 0)
+
+The pipeline is ported from a course capstone (LlamaIndex, LangGraph, TruLens). The libraries stay:
+LlamaIndex does the retrieval, LangGraph the routing, and TruLens writes a judge-based report on the
+side. The CI gate does not use a judge (see "No LLM judge in the gate").
+
+## OpenAI, gpt-4o-mini for now (phase 0)
+
+A different provider from Tally (Anthropic), on purpose. gpt-4o-mini is the capstone's model, so
+phase 1 could check the port against the capstone's numbers. **Replaced in phase 2** by gpt-6-luna
+(see "gpt-6-luna as the default model").
+
+## SQLite, opened read-only (phase 0)
+
+The demo data is fixed, so a database server adds nothing. The file is opened with `mode=ro` and
+`query_only`, so no generated SQL can write, whatever the prompt says. A string check that allows
+only a single SELECT runs first, but it is a seatbelt, not the lock.
+
+## A frozen "today" (phase 1)
+
+The demo company's date is fixed (`config.TODAY`, stored in a `clock` table). The views, the SQL
+prompt and the reference queries all read it. With `date('now')` the right answer to "how many
+accounts are suspended?" changed from week to week, and a stored ground truth went stale.
+
+## Business rules as database views (phase 1, from the capstone)
+
+Rules from the documents (which plans get live chat, response targets, refund windows, when an
+account becomes read-only) are columns in four views. In the capstone this was the biggest single
+gain: 20/30 right without the views, 27/30 with them. The cost is upkeep: when a document changes,
+its view must change too. Each view is tested against a hand-written query on the raw tables.
+
+## No LLM judge in the gate (phase 2)
+
+Every score is checked in code against labeled ground truth: route, retrieval hit@3, the answer's
+number against a reference query, required facts in a docs answer, and `answerable = false` for
+questions the sources can't answer. In the capstone, an answer of 116 escalated tickets (the real
+count was 38) got Answer Relevance 1.00 and Context Relevance 1.00 from the judge. A judge checks
+the answer against the context, not the context against the truth.
+
+## Dev and held-out sets (phase 2)
+
+Changes are chosen on `eval/questions/dev.json` only. `held_out.json` (30 questions written for
+phase 2) is scored at checkpoints and never used to pick a change. The first dev-only round of
+fixes raised dev from 89% to 95% and held-out from 86% to 94%.
+
+## The router searches all documents (phase 2)
+
+The capstone's router also chose which document types to search. On the dev set it picked the
+wrong one (seat limits are in the pricing policy; it searched the handbook). With three short
+documents, searching all of them costs nothing, and one LLM decision less is one mistake less.
+
+## No reranker (phase 2)
+
+The capstone reranked retrieved passages with a local cross-encoder (`bge-reranker-base`).
+Crosscheck does not.
+
+- **Measured:** without a reranker, the right section is among the 3 retrieved in 54/54 held-out
+  runs and 88/91 dev runs (97%). A reranker only reorders what retrieval already found; here there
+  is nothing left for it to fix.
+- **Cost saved:** the local reranker needs PyTorch, over 1 GB, on a demo server with 1 GB of
+  memory that already runs another app. It would also add a model call to every question.
+- **What would change it:** hit@3 becomes a CI gate with a floor of 90% in phase 4. If new documents
+  push it below the floor, the pull request fails, and that is the moment to add a reranker and
+  measure again. It could then be a reranking API rather than a local model, so PyTorch would still
+  not have to be on the server.
+
+Why not a rule like "add a reranker above N documents": what makes retrieval fail is how alike
+the passages are, not how many there are. N would be a guess, and code that switches on at runtime
+has to be installed all the time, which brings the 1 GB back.
+
+## gpt-6-luna as the default model (phase 2)
+
+Three models on the same questions (held-out: 30 questions; dev: 39), after the dev fixes:
+
+| model | held-out right | dev right | $ / answer | s / answer |
+|---|---|---|---|---|
+| gpt-4o-mini (3 runs per question) | 85/90, 94% | 111/117, 95% | 0.00074 | 3.0 |
+| gpt-6-luna (3 runs) | 90/90, 100% | 109/117, 93% | 0.00053 | 4.5 |
+| gpt-6.2-sol (1 run) | 30/30, 100% | 38/39, 97% | 0.0095 | 5.7 |
+
+Luna is newer, more accurate on the held-out set and about 30% cheaper than gpt-4o-mini; it is
+about 1.5 seconds slower per answer. Sol is no more accurate here at 13 to 18 times the cost.
+
+Luna's dev misses were a new kind: the SQL and the number were right, but the answer step said
+the context didn't hold the answer, because the query's column name (a view column such as
+`needs_team_lead_review`) didn't match the question's words. The answer prompt now says the query
+was written for this exact question. With that change: dev 115/117 (98%), held-out 90/90.
+
+- **Known limit:** dev-14 still fails 2 runs in 3. The answer step sees the view column's name,
+  not its definition, so "score of 1 or 2" and `needs_team_lead_review` look unrelated to it.
+- **Two fixes in the measuring, not the model:** a dev label assumed one plan led when two were
+  tied, and the cost column priced every saved run at the default model. Both found while reading
+  the new models' failures, both fixed, every saved run rescored without new API calls.
+- **What would change it:** a held-out drop below gpt-4o-mini's 94%, or a demo where 1.5 seconds
+  per answer matters more than accuracy. Sol stays a one-line switch (`CROSSCHECK_LLM_MODEL`);
+  it needs temperature 1, which OpenAI requires for it.

@@ -11,7 +11,7 @@ ground truth in CI.
 ## Tech Stack
 
 - Python 3.12, uv
-- LlamaIndex (sentence-window retrieval), LangGraph (the router), OpenAI (gpt-4o-mini, text-embedding-3-small)
+- LlamaIndex (sentence-window retrieval), LangGraph (the router), OpenAI (gpt-6-luna, text-embedding-3-small)
 - SQLite, opened read-only
 - FastAPI
 - pytest, Ruff
@@ -72,3 +72,5 @@ checked against a hand-written query on the raw tables.
 ## CI/CD
 
 GitHub Actions runs format check, lint and tests on every push to `main` and on every pull request.
+
+The reasoning behind each design choice, and what would change it: [docs/DECISIONS.md](docs/DECISIONS.md).

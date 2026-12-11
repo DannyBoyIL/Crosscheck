@@ -2,7 +2,7 @@
 
     load_clean_sections  one Document per numbered section, boilerplate removed, with metadata
     get_index            sentence-window index (window 3) over the clean sections, saved to var/index
-    retrieve             top 6 sentences -> swap in their windows -> one per section -> best 3
+    retrieve             top 6 sentences over all docs -> swap in their windows -> one per section -> best 3
     format_context       a retrieved window as text the LLM can cite
 
 Why sections and not whole files: a PDF export glues period-less headings into the next
@@ -26,7 +26,6 @@ from llama_index.core import Document, StorageContext, VectorStoreIndex, load_in
 from llama_index.core.node_parser import SentenceWindowNodeParser
 from llama_index.core.postprocessor import MetadataReplacementPostProcessor
 from llama_index.core.schema import NodeWithScore
-from llama_index.core.vector_stores import FilterCondition, MetadataFilter, MetadataFilters
 
 from crosscheck import config
 
@@ -107,16 +106,6 @@ def get_index() -> VectorStoreIndex:
     return index
 
 
-def doc_type_filter(doc_types: list[str] | None) -> MetadataFilters | None:
-    """Only search these document types, e.g. ["sla"]. None or [] = search everything."""
-    if not doc_types:
-        return None
-    return MetadataFilters(
-        filters=[MetadataFilter(key="doc_type", value=doc_type) for doc_type in doc_types],
-        condition=FilterCondition.OR,
-    )
-
-
 def best_per_section(nodes: list[NodeWithScore], top_n: int = TOP_N) -> list[NodeWithScore]:
     """Two hits in one short section bring back two near-identical windows: keep the best per section."""
     unique: dict[tuple[str, str], NodeWithScore] = {}
@@ -125,10 +114,8 @@ def best_per_section(nodes: list[NodeWithScore], top_n: int = TOP_N) -> list[Nod
     return list(unique.values())[:top_n]
 
 
-def retrieve(question: str, doc_types: list[str] | None = None) -> list[NodeWithScore]:
-    retriever = get_index().as_retriever(
-        similarity_top_k=SIMILARITY_TOP_K, filters=doc_type_filter(doc_types)
-    )
+def retrieve(question: str) -> list[NodeWithScore]:
+    retriever = get_index().as_retriever(similarity_top_k=SIMILARITY_TOP_K)
     window = MetadataReplacementPostProcessor(target_metadata_key="window")
     return best_per_section(window.postprocess_nodes(retriever.retrieve(question)))
 
