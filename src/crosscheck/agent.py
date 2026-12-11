@@ -98,6 +98,7 @@ class State(TypedDict, total=False):
     route: Route
     contexts: list[str]
     sections: list[str]  # "file | section" of each retrieved window, for retrieval hit@3
+    sources: list[dict]  # {"file", "section", "text"} of each retrieved window, for the UI
     sql: dict
     answer: str
     answerable: bool
@@ -115,6 +116,14 @@ def search_docs(state: State) -> State:
     return {
         "contexts": state["contexts"] + [docs.format_context(node) for node in nodes],
         "sections": [f"{n.node.metadata['file_name']} | {n.node.metadata['section']}" for n in nodes],
+        "sources": [
+            {
+                "file": n.node.metadata["file_name"],
+                "section": n.node.metadata["section"],
+                "text": n.node.get_content(),
+            }
+            for n in nodes
+        ],
     }
 
 

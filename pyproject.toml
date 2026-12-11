@@ -20,7 +20,9 @@ crosscheck = "crosscheck.cli:main"
 [dependency-groups]
 dev = [
     "httpx2",
+    "playwright>=1.64,<1.65",
     "pytest>=8",
+    "pytest-playwright>=0.7",
     "ruff>=0.8",
 ]
 report = [

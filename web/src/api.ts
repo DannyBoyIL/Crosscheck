@@ -1,0 +1,59 @@
+// The shapes returned by src/crosscheck/api.py.
+
+export type Route = 'docs' | 'sql' | 'both';
+
+export interface Example {
+  route: Route | 'none';
+  question: string;
+}
+
+export interface Source {
+  file: string;
+  section: string;
+  text: string;
+}
+
+export interface SqlResult {
+  query: string;
+  columns: string[];
+  rows: (string | number | null)[][];
+  error: string | null;
+}
+
+export interface Answer {
+  question: string;
+  answer: string;
+  answerable: boolean;
+  route: Route;
+  missing_from_db: string[];
+  sources: Source[];
+  sql: SqlResult | null;
+  seconds: number;
+}
+
+export const QUESTION_MAX = 300;
+
+async function errorMessage(response: Response): Promise<string> {
+  try {
+    const body = await response.json();
+    if (typeof body.detail === 'string') return body.detail;
+  } catch {
+    // not JSON: fall through
+  }
+  return `The server answered ${response.status}. Try again in a minute.`;
+}
+
+export async function getExamples(): Promise<Example[]> {
+  const response = await fetch('/api/examples');
+  return response.ok ? response.json() : [];
+}
+
+export async function ask(question: string): Promise<Answer> {
+  const response = await fetch('/api/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+  });
+  if (!response.ok) throw new Error(await errorMessage(response));
+  return response.json();
+}

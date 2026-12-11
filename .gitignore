@@ -9,3 +9,7 @@ __pycache__/
 .vscode/
 var/
 eval/runs/
+
+# web
+web/node_modules/
+web/dist/

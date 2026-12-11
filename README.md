@@ -6,7 +6,7 @@ takes the target from the SLA document and the count from the database. Every an
 route, the document sections it cites, and the SQL it ran. Its quality is checked against hand-labeled
 ground truth in CI.
 
-> Status: phase 2, the pipeline and its evaluation run from the command line. API, CI gate and demo are being built.
+> Status: phase 3, the page and its API run locally. The CI eval gate and the public demo are being built.
 
 ## Highlights
 
@@ -55,7 +55,8 @@ held-out (30 questions, written for this phase) is scored only at checkpoints.
 - LlamaIndex (sentence-window retrieval), LangGraph (the router), OpenAI (gpt-6-luna, text-embedding-3-small)
 - SQLite, opened read-only
 - FastAPI
-- pytest, Ruff
+- React 19, TypeScript, Vite
+- pytest, Playwright (pytest-playwright), Ruff, Prettier
 - GitHub Actions
 
 ## Quick Start
@@ -80,9 +81,15 @@ uv run crosscheck ask "How many P2 tickets missed their first response target?"
 # 6. Score a question set against its ground truth (calls the OpenAI API, about 3 cents per run of dev)
 uv run crosscheck eval dev --runs 3
 
-# 7. Start the API
-uv run uvicorn crosscheck.api:app --reload
+# 7. Build the page (needs Node 24 and pnpm)
+cd web && pnpm install && pnpm build && cd ..
+
+# 8. Start the app at http://127.0.0.1:8000 (the API serves the built page)
+uv run uvicorn crosscheck.api:app
 ```
+
+To work on the page with hot reload, keep uvicorn running and start `pnpm dev` in `web/`
+(http://127.0.0.1:5173; it forwards `/api` to uvicorn).
 
 ## Project Structure
 
@@ -95,26 +102,34 @@ src/crosscheck/
   database.py         the seeded demo database and its business-rule views
   evaluation.py       the eval: route, hit@3, answer vs ground truth; cost and time
   scoring.py          answer vs reference query, required facts
-  cli.py              `crosscheck ask`
-  api.py              FastAPI app
+  cli.py              `crosscheck ask`, `eval`, `rescore`
+  api.py              POST /api/ask, GET /api/examples; serves the built page
 eval/
   questions/              dev.json and held_out.json: the labeled question sets
   triad.py                TruLens RAG-triad report next to the ground truth (live)
   parity_questions.json   the capstone's questions with hand-written reference queries
   parity.py               phase 1 check against the capstone's results (live)
+web/src/
+  App.tsx             the question form, examples, the answer
+  HowItGotThere.tsx   route, document sections, SQL and its rows
+  api.ts              types and calls for the API
 docs/DECISIONS.md     why each choice was made, and what would change it
 tests/                pytest tests, no API calls
+  e2e/                the built page in Chromium, against the API with a fake agent
 ```
 
 ## Running Tests
 
 ```bash
+cd web && pnpm build && cd ..        # the browser tests open web/dist; without it they are skipped
+uv run playwright install chromium  # once
 uv run pytest
 uv run ruff format --check
 uv run ruff check
+cd web && pnpm format:check
 ```
 
-The tests never call OpenAI: the graph and the eval loop are tested with a fake LLM, each
+The tests never call OpenAI: the API and the page are tested against a fake agent, the graph and the eval loop are tested with a fake LLM, each
 business-rule view is checked against a hand-written query on the raw tables, and every label in the
 question sets is checked to point at a real section, fact or query result.
 
@@ -128,6 +143,7 @@ uv run --group report python eval/triad.py eval/runs/<run>.json
 
 ## CI/CD
 
-GitHub Actions runs format check, lint and tests on every push to `main` and on every pull request.
+GitHub Actions builds the page, then runs format checks, lint, and all tests (browser tests included) on every
+push to `main` and on every pull request.
 
 The reasoning behind each design choice, and what would change it: [docs/DECISIONS.md](docs/DECISIONS.md).
