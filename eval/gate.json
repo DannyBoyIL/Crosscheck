@@ -1,0 +1,5 @@
+{
+  "baseline": "eval/baselines/dev-gpt-6-luna.json",
+  "hit_at_3_floor": 0.9,
+  "cost_warn_ratio": 1.25
+}

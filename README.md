@@ -6,7 +6,7 @@ takes the target from the SLA document and the count from the database. Every an
 route, the document sections it cites, and the SQL it ran. Its quality is checked against hand-labeled
 ground truth in CI.
 
-> Status: phase 3, the page and its API run locally. The CI eval gate and the public demo are being built.
+> Status: phase 4, the page and its API run locally, and CI gates every change on the eval. The public demo is being built.
 
 ## Highlights
 
@@ -101,11 +101,14 @@ src/crosscheck/
   sql.py              text-to-SQL on a read-only connection
   database.py         the seeded demo database and its business-rule views
   evaluation.py       the eval: route, hit@3, answer vs ground truth; cost and time
+  gate.py             the CI gate: replay and live runs against the accepted baseline
   scoring.py          answer vs reference query, required facts
   cli.py              `crosscheck ask`, `eval`, `rescore`
   api.py              POST /api/ask, GET /api/examples; serves the built page
 eval/
   questions/              dev.json and held_out.json: the labeled question sets
+  baselines/              the accepted dev run the gate compares with
+  gate.json               which baseline, the hit@3 floor, the cost warning
   triad.py                TruLens RAG-triad report next to the ground truth (live)
   parity_questions.json   the capstone's questions with hand-written reference queries
   parity.py               phase 1 check against the capstone's results (live)
@@ -143,7 +146,25 @@ uv run --group report python eval/triad.py eval/runs/<run>.json
 
 ## CI/CD
 
-GitHub Actions builds the page, then runs format checks, lint, and all tests (browser tests included) on every
-push to `main` and on every pull request.
+GitHub Actions runs two jobs on every push to `main` and every pull request:
+
+- **check** (free): builds the page, runs format checks, lint and all tests (browser tests included),
+  then the eval gate on recorded answers: the accepted baseline's answers scored again with today's
+  labels, scorer and database. Any score that changes fails it, named by question and run.
+- **eval-gate** (about 8 cents, about 10 minutes): the dev set through the agent, 3 runs per question,
+  compared with the baseline. It runs only when a pull request touches something that shapes the
+  answer (the agent, retrieval, SQL, the database, the documents, the dev labels, the scorer, the
+  locked dependencies), or by hand. A metric may drop by the baseline's own run-to-run spread or one
+  question, whichever is larger; an invented answer to an unanswerable question fails in any run,
+  and retrieval hit@3 must stay at 90% or more.
+
+```bash
+uv run crosscheck gate --replay            # free
+uv run crosscheck gate --replay --update   # accept a deliberate label or scorer change
+uv run crosscheck gate --live              # calls OpenAI
+```
+
+To accept a new baseline after a deliberate change to the pipeline, run `uv run crosscheck eval dev
+--runs 3`, copy the saved run over `eval/baselines/dev-gpt-6-luna.json`, and say why in the pull request.
 
 The reasoning behind each design choice, and what would change it: [docs/DECISIONS.md](docs/DECISIONS.md).

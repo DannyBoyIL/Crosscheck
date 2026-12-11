@@ -51,3 +51,12 @@ def test_best_per_section_keeps_one_window_per_section_and_the_top_three():
         ("a", "y", 0.7),
         ("b", "x", 0.6),
     ]
+
+
+def test_the_sentence_splitter_can_read_its_nltk_data():
+    """The index's sentence splitter loads NLTK data shipped inside LlamaIndex. NLTK refuses a file
+    with more than one hard link, which is how uv installs on Linux unless UV_LINK_MODE=copy: this
+    test fails in CI the way the live eval would, but for free."""
+    from llama_index.core.utils import globals_helper
+
+    assert "the" in globals_helper.stopwords

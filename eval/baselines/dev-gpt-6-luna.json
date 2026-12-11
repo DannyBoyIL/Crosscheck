@@ -1,0 +1,2892 @@
+{
+  "set": "dev",
+  "model": "gpt-6-luna",
+  "embed_model": "text-embedding-3-small",
+  "today": "2026-10-30",
+  "runs_per_question": 3,
+  "questions": [
+    {
+      "id": "dev-01",
+      "type": "docs",
+      "question": "What happens if I need more seats than my current plan allows?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Plans and list prices > Extra seats"
+      ],
+      "facts": [
+        [
+          "next plan",
+          "higher plan",
+          "upgrade"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plans and list prices > Extra seats",
+            "pricing_and_refund_policy.txt | Plan changes > Downgrades",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "Seats above the plan limit are not sold individually, so you must move to the next plan. Enterprise is the only exception and has no seat limit.",
+          "answerable": true,
+          "seconds": 5.33,
+          "tokens": [
+            2598,
+            61,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plans and list prices > Extra seats",
+            "pricing_and_refund_policy.txt | Plan changes > Downgrades",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "Seats above the plan limit are not sold individually, so you must move to the next plan. Enterprise is the exception and has no seat limit.",
+          "answerable": true,
+          "seconds": 4.46,
+          "tokens": [
+            2598,
+            147,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plans and list prices > Extra seats",
+            "pricing_and_refund_policy.txt | Plan changes > Downgrades",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "Seats above your plan limit are not sold individually, so you must move to the next plan. Enterprise is the exception and has no seat limit.",
+          "answerable": true,
+          "seconds": 4.55,
+          "tokens": [
+            2598,
+            186,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "type": "docs",
+      "question": "Can I get a refund if I cancel my annual subscription after 30 days?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Refunds > Annual plans"
+      ],
+      "facts": [
+        [
+          "not refundable",
+          "non-refundable",
+          "not eligible",
+          "no refund",
+          "not be refunded",
+          "cannot get a refund",
+          "can't get a refund",
+          "cannot receive a refund"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Refunds > Annual plans",
+            "pricing_and_refund_policy.txt | Refunds > Monthly plans",
+            "pricing_and_refund_policy.txt | Plan changes > Cancellation"
+          ],
+          "sql": null,
+          "answer": "No. Annual plans are not refundable after 30 days from the start or renewal date.",
+          "answerable": true,
+          "seconds": 3.69,
+          "tokens": [
+            2548,
+            72,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Refunds > Annual plans",
+            "pricing_and_refund_policy.txt | Refunds > Monthly plans",
+            "pricing_and_refund_policy.txt | Plan changes > Cancellation"
+          ],
+          "sql": null,
+          "answer": "No. Annual plans are not refundable after 30 days from the start or renewal date.",
+          "answerable": true,
+          "seconds": 3.29,
+          "tokens": [
+            2548,
+            73,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Refunds > Annual plans",
+            "pricing_and_refund_policy.txt | Refunds > Monthly plans",
+            "pricing_and_refund_policy.txt | Plan changes > Cancellation"
+          ],
+          "sql": null,
+          "answer": "No. Annual plans are not refundable after 30 days from the start or renewal date.",
+          "answerable": true,
+          "seconds": 4.16,
+          "tokens": [
+            2548,
+            156,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03",
+      "type": "docs",
+      "question": "How does Nimbus handle failed credit card payments?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Invoices and payment > Failed card payments"
+      ],
+      "facts": [
+        [
+          "retr"
+        ],
+        [
+          "5 days",
+          "5 day"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Invoices and payment > Failed card payments",
+            "pricing_and_refund_policy.txt | Refunds > Service credits instead of refunds",
+            "pricing_and_refund_policy.txt | Scope"
+          ],
+          "sql": null,
+          "answer": "Nimbus retries a failed card payment after 1, 3 and 5 days. Account owners receive an email after each failed attempt.",
+          "answerable": true,
+          "seconds": 5.15,
+          "tokens": [
+            2535,
+            134,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Invoices and payment > Failed card payments",
+            "pricing_and_refund_policy.txt | Refunds > Service credits instead of refunds",
+            "pricing_and_refund_policy.txt | Scope"
+          ],
+          "sql": null,
+          "answer": "When a card payment fails, Nimbus retries the charge after 1, 3 and 5 days. Account owners receive an email after each failed attempt.",
+          "answerable": true,
+          "seconds": 3.58,
+          "tokens": [
+            2535,
+            85,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Invoices and payment > Failed card payments",
+            "pricing_and_refund_policy.txt | Refunds > Service credits instead of refunds",
+            "pricing_and_refund_policy.txt | Scope"
+          ],
+          "sql": null,
+          "answer": "Nimbus retries a failed card charge after 1, 3 and 5 days. Account owners receive an email after each failed attempt.",
+          "answerable": true,
+          "seconds": 4.51,
+          "tokens": [
+            2535,
+            105,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04",
+      "type": "docs",
+      "question": "If I upgrade my plan, when will the new pricing take effect?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Plan changes > Upgrades"
+      ],
+      "facts": [
+        [
+          "immediately"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plan changes > Upgrades",
+            "pricing_and_refund_policy.txt | Plan changes > Downgrades",
+            "pricing_and_refund_policy.txt | Plans and list prices > Annual billing"
+          ],
+          "sql": null,
+          "answer": "The upgrade takes effect immediately. The price difference for the rest of the billing period is charged pro rata on the same day.",
+          "answerable": true,
+          "seconds": 2.66,
+          "tokens": [
+            2538,
+            56,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plan changes > Upgrades",
+            "pricing_and_refund_policy.txt | Plan changes > Downgrades",
+            "pricing_and_refund_policy.txt | Plans and list prices > Annual billing"
+          ],
+          "sql": null,
+          "answer": "The upgrade takes effect immediately. The price difference for the rest of the billing period is charged pro rata on the same day.",
+          "answerable": true,
+          "seconds": 2.87,
+          "tokens": [
+            2538,
+            56,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plan changes > Upgrades",
+            "pricing_and_refund_policy.txt | Plan changes > Downgrades",
+            "pricing_and_refund_policy.txt | Plans and list prices > Annual billing"
+          ],
+          "sql": null,
+          "answer": "Upgrades take effect immediately. The price difference for the rest of the billing period is charged pro rata on the same day.",
+          "answerable": true,
+          "seconds": 2.87,
+          "tokens": [
+            2538,
+            56,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-05",
+      "type": "docs",
+      "question": "What support options are available for Team plan customers?",
+      "sections": [
+        "support_sla.txt | Support channels"
+      ],
+      "facts": [
+        [
+          "live chat"
+        ],
+        [
+          "email"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Support channels",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "support_sla.txt | Uptime commitment > Uptime targets"
+          ],
+          "sql": null,
+          "answer": "Team customers can open tickets in the in-app help center or by emailing support@nimbus.example. They can also use live chat during business hours: Monday to Friday, 08:00 to 18:00 in their region (CET for the EU region and US Eastern time for the US region).",
+          "answerable": true,
+          "seconds": 4.39,
+          "tokens": [
+            2640,
+            282,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Support channels",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "support_sla.txt | Uptime commitment > Uptime targets"
+          ],
+          "sql": null,
+          "answer": "Team customers can open tickets through the in-app help center or by emailing support@nimbus.example. They can also use live chat during business hours: Monday to Friday, 08:00 to 18:00 in the customer\u2019s region (CET for the EU region and US Eastern time for the US region); phone support is not available to Team customers.",
+          "answerable": true,
+          "seconds": 4.11,
+          "tokens": [
+            2640,
+            138,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Support channels",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "support_sla.txt | Uptime commitment > Uptime targets"
+          ],
+          "sql": null,
+          "answer": "Team customers can open tickets through the in-app help center or by emailing support@nimbus.example. They can also use live chat during business hours: Monday to Friday, 08:00 to 18:00 in the customer\u2019s region (CET for the EU region and US Eastern time for the US region).",
+          "answerable": true,
+          "seconds": 3.37,
+          "tokens": [
+            2640,
+            129,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-06",
+      "type": "docs",
+      "question": "How does Nimbus Analytics define a P1 ticket?",
+      "sections": [
+        "support_sla.txt | Ticket priorities > Priority definitions"
+      ],
+      "facts": [
+        [
+          "down"
+        ],
+        [
+          "workaround"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Scope",
+            "support_sla.txt | Ticket priorities > Priority definitions",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "A P1 ticket means the platform is down or data is being lost for many users, with no workaround.",
+          "answerable": true,
+          "seconds": 4.32,
+          "tokens": [
+            2603,
+            177,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Scope",
+            "support_sla.txt | Ticket priorities > Priority definitions",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "A P1 ticket means the platform is down or data is being lost for many users, with no workaround.",
+          "answerable": true,
+          "seconds": 3.34,
+          "tokens": [
+            2603,
+            53,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Scope",
+            "support_sla.txt | Ticket priorities > Priority definitions",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "A P1 ticket means the platform is down or data is being lost for many users, with no workaround.",
+          "answerable": true,
+          "seconds": 3.08,
+          "tokens": [
+            2603,
+            53,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-07",
+      "type": "docs",
+      "question": "What happens if a first response target is not met for a ticket?",
+      "sections": [
+        "support_sla.txt | Escalation"
+      ],
+      "facts": [
+        [
+          "duty manager"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Escalation",
+            "support_sla.txt | First response targets > Targets by plan",
+            "support_sla.txt | First response targets > Resolution"
+          ],
+          "sql": null,
+          "answer": "If a first response target is missed, the ticket is automatically escalated to the duty manager. Enterprise customers can also escalate directly to their named technical account manager, while Business customers can request escalation through live chat.",
+          "answerable": true,
+          "seconds": 3.4,
+          "tokens": [
+            2611,
+            167,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Escalation",
+            "support_sla.txt | First response targets > Targets by plan",
+            "support_sla.txt | First response targets > Resolution"
+          ],
+          "sql": null,
+          "answer": "The ticket is escalated automatically to the duty manager. Enterprise customers can also escalate directly to their named technical account manager, and Business customers can request an escalation through live chat.",
+          "answerable": true,
+          "seconds": 3.0,
+          "tokens": [
+            2611,
+            66,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Escalation",
+            "support_sla.txt | First response targets > Targets by plan",
+            "support_sla.txt | First response targets > Resolution"
+          ],
+          "sql": null,
+          "answer": "If a first response target is missed, the ticket is automatically escalated to the duty manager. Enterprise customers can also escalate directly to their named technical account manager, and Business customers can request an escalation through live chat.",
+          "answerable": true,
+          "seconds": 3.06,
+          "tokens": [
+            2611,
+            74,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-08",
+      "type": "docs",
+      "question": "What is the uptime commitment for Business plan customers?",
+      "sections": [
+        "support_sla.txt | Uptime commitment > Uptime targets"
+      ],
+      "facts": [
+        [
+          "99.9%",
+          "99.9 percent"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Uptime commitment > Uptime targets",
+            "support_sla.txt | Uptime commitment > Service credits",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "Nimbus commits to 99.9 percent monthly uptime for Business customers. Scheduled maintenance announced at least 72 hours in advance is excluded, up to 4 hours per month.",
+          "answerable": true,
+          "seconds": 5.28,
+          "tokens": [
+            2637,
+            230,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Uptime commitment > Uptime targets",
+            "support_sla.txt | Uptime commitment > Service credits",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "Nimbus commits to 99.9 percent monthly uptime for Business plan customers. Scheduled maintenance announced at least 72 hours in advance is excluded, up to 4 hours per month.",
+          "answerable": true,
+          "seconds": 4.49,
+          "tokens": [
+            2637,
+            216,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "support_sla.txt | Uptime commitment > Uptime targets",
+            "support_sla.txt | Uptime commitment > Service credits",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "Nimbus commits to 99.9 percent monthly uptime for Business plan customers.",
+          "answerable": true,
+          "seconds": 2.78,
+          "tokens": [
+            2637,
+            46,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-09",
+      "type": "docs",
+      "question": "How often do data connectors sync for Team accounts?",
+      "sections": [
+        "product_handbook.txt | Data connectors > Sync frequency"
+      ],
+      "facts": [
+        [
+          "every hour",
+          "hourly",
+          "1 hour",
+          "one hour"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | Data connectors > Sync frequency",
+            "product_handbook.txt | Data connectors > Supported sources",
+            "product_handbook.txt | Data connectors > Common connector problems"
+          ],
+          "sql": null,
+          "answer": "Data connectors sync every hour on Team accounts.",
+          "answerable": true,
+          "seconds": 2.84,
+          "tokens": [
+            2537,
+            40,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | Data connectors > Sync frequency",
+            "product_handbook.txt | Data connectors > Supported sources",
+            "product_handbook.txt | Data connectors > Common connector problems"
+          ],
+          "sql": null,
+          "answer": "Data connectors sync every hour on Team accounts.",
+          "answerable": true,
+          "seconds": 3.63,
+          "tokens": [
+            2537,
+            40,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | Data connectors > Sync frequency",
+            "product_handbook.txt | Data connectors > Supported sources",
+            "product_handbook.txt | Data connectors > Common connector problems"
+          ],
+          "sql": null,
+          "answer": "Data connectors sync every hour on Team accounts.",
+          "answerable": true,
+          "seconds": 4.19,
+          "tokens": [
+            2537,
+            40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-10",
+      "type": "docs",
+      "question": "How many API requests can a Business account make per minute?",
+      "sections": [
+        "product_handbook.txt | API > Rate limits"
+      ],
+      "facts": [
+        [
+          "1000"
+        ]
+      ],
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | API > Rate limits",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "product_handbook.txt | Dashboards and reports > Scheduled reports"
+          ],
+          "sql": null,
+          "answer": "A Business account can make 1,000 API requests per minute.",
+          "answerable": true,
+          "seconds": 3.75,
+          "tokens": [
+            2611,
+            72,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | API > Rate limits",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "product_handbook.txt | Dashboards and reports > Scheduled reports"
+          ],
+          "sql": null,
+          "answer": "A Business account can make 1,000 API requests per minute.",
+          "answerable": true,
+          "seconds": 5.56,
+          "tokens": [
+            2611,
+            105,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | API > Rate limits",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "product_handbook.txt | Dashboards and reports > Scheduled reports"
+          ],
+          "sql": null,
+          "answer": "A Business account can make 1,000 API requests per minute.",
+          "answerable": true,
+          "seconds": 3.53,
+          "tokens": [
+            2611,
+            103,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-11",
+      "type": "sql",
+      "question": "How many active subscriptions do we currently have?",
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active'"
+      ],
+      "expected": [
+        49.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS active_subscriptions\nFROM subscriptions\nWHERE status = 'active';",
+          "answer": "We currently have 49 active subscriptions.",
+          "answerable": true,
+          "seconds": 4.56,
+          "tokens": [
+            6028,
+            129,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS active_subscriptions\nFROM subscriptions\nWHERE status = 'active';",
+          "answer": "We currently have 49 active subscriptions.",
+          "answerable": true,
+          "seconds": 6.25,
+          "tokens": [
+            6028,
+            127,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS active_subscription_count\nFROM subscriptions\nWHERE status = 'active';",
+          "answer": "We currently have 49 active subscriptions.",
+          "answerable": true,
+          "seconds": 4.17,
+          "tokens": [
+            6028,
+            109,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-12",
+      "type": "sql",
+      "question": "Which plan has the highest number of active subscriptions?",
+      "references": [
+        "SELECT 'Team'",
+        "SELECT 'Starter'"
+      ],
+      "note": "Team and Starter tie at 18 active subscriptions: either name is right.",
+      "expected": [
+        "Team",
+        "Starter"
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT p.name, COUNT(s.subscription_id) AS active_subscription_count\nFROM plans AS p\nLEFT JOIN subscriptions AS s\n  ON s.plan_id = p.plan_id\n AND s.status = 'active'\nGROUP BY p.plan_id, p.name\nHAVING COUNT(s.subscription_id) = (\n    SELECT MAX(active_count)\n    FROM (\n        SELECT COUNT(s2.subscription_id) AS active_count\n        FROM plans AS p2\n        LEFT JOIN subscriptions AS s2\n          ON s2.plan_id = p2.plan_id\n         AND s2.status = 'active'\n        GROUP BY p2.plan_id\n    )\n)\nORDER BY p.name\nLIMIT 50;",
+          "answer": "Starter and Team are tied for the highest number of active subscriptions, with 18 each.",
+          "answerable": true,
+          "seconds": 6.02,
+          "tokens": [
+            6161,
+            314,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "WITH plan_counts AS (\n    SELECT p.plan_id, p.name, COUNT(s.subscription_id) AS active_subscription_count\n    FROM plans AS p\n    LEFT JOIN subscriptions AS s\n        ON s.plan_id = p.plan_id\n       AND s.status = 'active'\n    GROUP BY p.plan_id, p.name\n)\nSELECT name, active_subscription_count\nFROM plan_counts\nWHERE active_subscription_count = (\n    SELECT MAX(active_subscription_count)\n    FROM plan_counts\n)\nORDER BY name\nLIMIT 50;",
+          "answer": "Starter and Team have the highest number of active subscriptions, with 18 each.",
+          "answerable": true,
+          "seconds": 7.53,
+          "tokens": [
+            6128,
+            490,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "WITH plan_counts AS (\n    SELECT p.plan_id, p.name, COUNT(s.subscription_id) AS active_subscriptions\n    FROM plans AS p\n    LEFT JOIN subscriptions AS s\n        ON s.plan_id = p.plan_id\n       AND s.status = 'active'\n    GROUP BY p.plan_id, p.name\n)\nSELECT name, active_subscriptions\nFROM plan_counts\nWHERE active_subscriptions = (SELECT MAX(active_subscriptions) FROM plan_counts)\nLIMIT 50;",
+          "answer": "Starter and Team are tied for the highest number of active subscriptions, with 18 each.",
+          "answerable": true,
+          "seconds": 5.35,
+          "tokens": [
+            6121,
+            286,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-13",
+      "type": "sql",
+      "question": "What is the total amount of overdue invoices?",
+      "references": [
+        "SELECT SUM(amount_usd) FROM invoices WHERE status = 'overdue'"
+      ],
+      "expected": [
+        812.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COALESCE(SUM(amount_usd), 0) AS total_overdue_amount_usd\nFROM invoice_aging\nWHERE status = 'overdue';",
+          "answer": "The total amount of overdue invoices is 812.0 USD.",
+          "answerable": true,
+          "seconds": 4.22,
+          "tokens": [
+            6049,
+            188,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COALESCE(SUM(amount_usd), 0) AS total_overdue_amount_usd\nFROM invoices\nWHERE status = 'overdue';",
+          "answer": "The total amount of overdue invoices is 812.0 USD.",
+          "answerable": true,
+          "seconds": 7.57,
+          "tokens": [
+            6047,
+            207,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COALESCE(SUM(amount_usd), 0) AS total_overdue_amount_usd\nFROM invoices\nWHERE status = 'overdue';",
+          "answer": "The total amount of overdue invoices is 812.0 USD.",
+          "answerable": true,
+          "seconds": 4.36,
+          "tokens": [
+            6047,
+            225,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-14",
+      "type": "sql",
+      "question": "How many tickets from Business customers received a customer satisfaction score of 1 or 2?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 3 AND csat IN (1, 2)"
+      ],
+      "expected": [
+        10.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM ticket_sla\nWHERE plan_name = 'Business'\n  AND needs_team_lead_review = 1;",
+          "answer": "10 tickets from Business customers received a customer satisfaction score of 1 or 2.",
+          "answerable": true,
+          "seconds": 5.36,
+          "tokens": [
+            6067,
+            298,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": false,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM ticket_sla\nWHERE plan_name = 'Business'\n  AND needs_team_lead_review = 1;",
+          "answer": "The context does not provide the number of Business tickets with a customer satisfaction score of 1 or 2; it reports 10 tickets needing team lead review.",
+          "answerable": false,
+          "seconds": 7.04,
+          "tokens": [
+            6067,
+            281,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": false,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM ticket_sla\nWHERE plan_name = 'Business'\n  AND needs_team_lead_review = 1;",
+          "answer": "The context does not contain the number of Business tickets that received a customer satisfaction score of 1 or 2; the query counts tickets needing team lead review instead.",
+          "answerable": false,
+          "seconds": 5.59,
+          "tokens": [
+            6067,
+            320,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-15",
+      "type": "sql",
+      "question": "What is the total number of overdue invoices for customers on the Team plan?",
+      "references": [
+        "SELECT COUNT(*) FROM invoices JOIN subscriptions USING (customer_id) WHERE plan_id = 2 AND invoices.status = 'overdue'",
+        "SELECT COUNT(*) FROM invoices JOIN subscriptions USING (customer_id) WHERE plan_id = 2 AND invoices.status = 'overdue' AND subscriptions.status = 'active'"
+      ],
+      "note": "'Customers on the Team plan' can mean all of them (3) or only active ones (2): both are right.",
+      "expected": [
+        3.0,
+        2.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT i.invoice_id) AS total_overdue_invoices\nFROM invoices AS i\nJOIN subscriptions AS s USING (customer_id)\nJOIN plans AS p USING (plan_id)\nWHERE i.status = 'overdue'\n  AND s.status = 'active'\n  AND p.name = 'Team';",
+          "answer": "There are 2 overdue invoices for customers on the Team plan.",
+          "answerable": true,
+          "seconds": 6.67,
+          "tokens": [
+            6094,
+            436,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS overdue_invoice_count\nFROM invoices i\nJOIN subscriptions s USING (customer_id)\nJOIN plans p USING (plan_id)\nWHERE p.name = 'Team'\n  AND i.status = 'overdue';",
+          "answer": "There are 3 overdue invoices for customers on the Team plan.",
+          "answerable": true,
+          "seconds": 4.73,
+          "tokens": [
+            6074,
+            270,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS total_overdue_invoices\nFROM invoices AS i\nJOIN subscriptions AS s ON s.customer_id = i.customer_id\nJOIN plans AS p ON p.plan_id = s.plan_id\nWHERE p.name = 'Team'\n  AND i.status = 'overdue';",
+          "answer": "There are 3 overdue invoices for customers on the Team plan.",
+          "answerable": true,
+          "seconds": 4.08,
+          "tokens": [
+            6088,
+            204,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-16",
+      "type": "sql",
+      "question": "How many tickets were opened last month?",
+      "references": [
+        "SELECT COUNT(*) FROM tickets WHERE opened_at >= '2026-09-01' AND opened_at < '2026-10-01'"
+      ],
+      "expected": [
+        22.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS tickets_opened_last_month\nFROM tickets\nWHERE opened_at >= '2026-09-01'\n  AND opened_at < '2026-10-01';",
+          "answer": "22 tickets were opened last month.",
+          "answerable": true,
+          "seconds": 5.13,
+          "tokens": [
+            6048,
+            242,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM tickets\nWHERE date(opened_at) >= date((SELECT today FROM clock), 'start of month', '-1 month')\n  AND date(opened_at) < date((SELECT today FROM clock), 'start of month');",
+          "answer": "22 tickets were opened last month.",
+          "answerable": true,
+          "seconds": 6.16,
+          "tokens": [
+            6060,
+            269,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM tickets\nWHERE opened_at >= date((SELECT today FROM clock), 'start of month', '-1 month')\n  AND opened_at < date((SELECT today FROM clock), 'start of month');",
+          "answer": "22 tickets were opened last month.",
+          "answerable": true,
+          "seconds": 5.31,
+          "tokens": [
+            6054,
+            295,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-17",
+      "type": "both",
+      "question": "What is the total number of tickets categorized as outages?",
+      "sections": [
+        "support_sla.txt | Ticket priorities > Priority definitions"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets WHERE priority = 'P1'"
+      ],
+      "expected": [
+        22.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS total_outage_tickets\nFROM tickets\nWHERE priority = 'P1';",
+          "answer": "There are 22 tickets categorized as outages.",
+          "answerable": true,
+          "seconds": 6.09,
+          "tokens": [
+            6039,
+            392,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS outage_ticket_count\nFROM tickets\nWHERE priority = 'P1';",
+          "answer": "There are 22 tickets categorized as outages.",
+          "answerable": true,
+          "seconds": 8.55,
+          "tokens": [
+            6036,
+            475,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS outage_ticket_count\nFROM tickets\nWHERE priority = 'P1';",
+          "answer": "There are 22 tickets categorized as outages.",
+          "answerable": true,
+          "seconds": 6.66,
+          "tokens": [
+            6036,
+            532,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-18",
+      "type": "both",
+      "question": "How many P1 tickets from Enterprise customers missed their first response target?",
+      "sections": [
+        "support_sla.txt | First response targets > Targets by plan"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 4 AND priority = 'P1' AND first_response_minutes > 15"
+      ],
+      "expected": [
+        3.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS missed_p1_tickets\nFROM ticket_sla\nWHERE priority = 'P1'\n  AND plan_name = 'Enterprise'\n  AND missed_target = 1;",
+          "answer": "3 P1 tickets from Enterprise customers missed their first response target.",
+          "answerable": true,
+          "seconds": 4.36,
+          "tokens": [
+            6067,
+            221,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS missed_p1_ticket_count\nFROM ticket_sla\nWHERE plan_name = 'Enterprise'\n  AND priority = 'P1'\n  AND missed_target = 1;",
+          "answer": "3 P1 tickets from Enterprise customers missed their first response target.",
+          "answerable": true,
+          "seconds": 5.78,
+          "tokens": [
+            6067,
+            300,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS missed_p1_tickets\nFROM ticket_sla\nWHERE plan_name = 'Enterprise'\n  AND priority = 'P1'\n  AND missed_target = 1;",
+          "answer": "3 P1 tickets from Enterprise customers missed their first response target.",
+          "answerable": true,
+          "seconds": 4.6,
+          "tokens": [
+            6067,
+            218,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-19",
+      "type": "both",
+      "question": "What is the total number of P3 tickets that were escalated due to missed first response targets?",
+      "sections": [
+        "support_sla.txt | First response targets > Targets by plan",
+        "support_sla.txt | Escalation"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE priority = 'P3' AND first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+      ],
+      "expected": [
+        38.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS total_p3_tickets_escalated\nFROM ticket_sla\nWHERE priority = 'P3'\n  AND missed_target = 1;",
+          "answer": "There were 38 P3 tickets escalated due to missed first response targets.",
+          "answerable": true,
+          "seconds": 5.54,
+          "tokens": [
+            6082,
+            332,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS total_escalated_p3_tickets\nFROM ticket_sla\nWHERE priority = 'P3'\n  AND missed_target = 1;",
+          "answer": "There were 38 P3 tickets escalated due to missed first response targets.",
+          "answerable": true,
+          "seconds": 5.62,
+          "tokens": [
+            6082,
+            395,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS total_escalated_p3_tickets\nFROM ticket_sla\nWHERE priority = 'P3'\n  AND missed_target = 1;",
+          "answer": "The total number of P3 tickets escalated due to missed first response targets is 38.",
+          "answerable": true,
+          "seconds": 5.14,
+          "tokens": [
+            6082,
+            326,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-20",
+      "type": "both",
+      "question": "How many annual subscribers are still inside the window for a pro-rata refund today?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Refunds > Annual plans"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND billing_cycle = 'annual' AND CAST(julianday((SELECT today FROM clock)) - julianday(start_date) AS INT) % 365 <= 30"
+      ],
+      "expected": [
+        2.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "pro-rata refund"
+          ],
+          "sections": [
+            "pricing_and_refund_policy.txt | Refunds > Annual plans",
+            "pricing_and_refund_policy.txt | Plan changes > Upgrades",
+            "pricing_and_refund_policy.txt | Refunds > Monthly plans"
+          ],
+          "sql": "SELECT COUNT(*) AS annual_subscribers\nFROM subscription_dates\nWHERE billing_cycle = 'annual'\n  AND in_annual_refund_window = 1;",
+          "answer": "2 annual subscribers are still inside the window for a pro-rata refund today.",
+          "answerable": true,
+          "seconds": 5.96,
+          "tokens": [
+            6389,
+            345,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS annual_subscribers_inside_refund_window\nFROM subscription_dates\nWHERE billing_cycle = 'annual'\n  AND in_annual_refund_window = 1;",
+          "answer": "2 annual subscribers are still inside the window for a pro-rata refund today.",
+          "answerable": true,
+          "seconds": 10.06,
+          "tokens": [
+            6071,
+            533,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS annual_subscribers_in_refund_window\nFROM subscription_dates\nWHERE billing_cycle = 'annual'\n  AND in_annual_refund_window = 1;",
+          "answer": "2 annual subscribers are still inside the window for a pro-rata refund today.",
+          "answerable": true,
+          "seconds": 6.37,
+          "tokens": [
+            6071,
+            511,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-21",
+      "type": "both",
+      "question": "How many customers are overdue long enough that their account should be suspended?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Invoices and payment > Overdue invoices"
+      ],
+      "references": [
+        "SELECT COUNT(DISTINCT customer_id) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 45"
+      ],
+      "expected": [
+        4.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS suspended_customer_count\nFROM customers c\nJOIN invoice_aging ia ON ia.customer_id = c.customer_id\nWHERE ia.account_effect = 'suspended'\nLIMIT 50;",
+          "answer": "4 customers are overdue long enough that their account should be suspended.",
+          "answerable": true,
+          "seconds": 4.85,
+          "tokens": [
+            6072,
+            282,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS customers_to_suspend\nFROM invoice_aging\nWHERE account_effect = 'suspended';",
+          "answer": "4 customers are overdue long enough that their account should be suspended.",
+          "answerable": true,
+          "seconds": 5.53,
+          "tokens": [
+            6052,
+            303,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS suspended_customer_count\nFROM customers c\nJOIN invoice_aging ia USING (customer_id)\nWHERE ia.account_effect = 'suspended';",
+          "answer": "4 customers are overdue long enough that their account should be suspended.",
+          "answerable": true,
+          "seconds": 5.62,
+          "tokens": [
+            6064,
+            363,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-22",
+      "type": "both",
+      "question": "How many tickets were filed by customers who don't get live chat?",
+      "sections": [
+        "support_sla.txt | Support channels"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE plan_id = 1"
+      ],
+      "expected": [
+        49.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM tickets t\nJOIN subscriptions s USING (customer_id)\nJOIN plan_features pf USING (plan_id)\nWHERE pf.live_chat = 0;",
+          "answer": "49 tickets were filed by customers who don't get live chat.",
+          "answerable": true,
+          "seconds": 4.55,
+          "tokens": [
+            6058,
+            269,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM tickets t\nJOIN subscriptions s USING (customer_id)\nJOIN plan_features pf USING (plan_id)\nWHERE pf.live_chat = 0;",
+          "answer": "49 tickets were filed by customers who don't get live chat.",
+          "answerable": true,
+          "seconds": 5.08,
+          "tokens": [
+            6058,
+            275,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM tickets t\nJOIN subscriptions s ON s.customer_id = t.customer_id\nJOIN plan_features pf ON pf.plan_id = s.plan_id\nWHERE pf.live_chat = 0;",
+          "answer": "49 tickets were filed by customers who don't get live chat.",
+          "answerable": true,
+          "seconds": 7.38,
+          "tokens": [
+            6066,
+            285,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-23",
+      "type": "both",
+      "question": "How many active customers are allowed to phone support?",
+      "sections": [
+        "support_sla.txt | Support channels"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 4"
+      ],
+      "expected": [
+        5.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers_allowed_phone_support\nFROM customers AS c\nJOIN subscriptions AS s ON s.customer_id = c.customer_id\nJOIN plan_features AS pf ON pf.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND pf.phone_support = 1;",
+          "answer": "5 active customers are allowed to phone support.",
+          "answerable": true,
+          "seconds": 5.28,
+          "tokens": [
+            6082,
+            354,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers_allowed_phone_support\nFROM customers c\nJOIN subscriptions s ON s.customer_id = c.customer_id\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.phone_support = 1;",
+          "answer": "5 active customers are allowed to phone support.",
+          "answerable": true,
+          "seconds": 5.04,
+          "tokens": [
+            6079,
+            297,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_allowed_phone_support\nFROM subscriptions AS s\nJOIN plan_features AS f USING (plan_id)\nWHERE s.status = 'active'\n  AND f.phone_support = 1;",
+          "answer": "5 active customers are allowed phone support.",
+          "answerable": true,
+          "seconds": 5.59,
+          "tokens": [
+            6065,
+            320,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-24",
+      "type": "both",
+      "question": "How many active customers can use single sign-on?",
+      "sections": [
+        "product_handbook.txt | Security and administration > Single sign-on"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+      ],
+      "expected": [
+        13.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_with_sso\nFROM subscriptions s\nJOIN plan_features pf ON pf.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND pf.sso = 1;",
+          "answer": "13 active customers can use single sign-on.",
+          "answerable": true,
+          "seconds": 6.37,
+          "tokens": [
+            6067,
+            276,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_with_sso\nFROM subscriptions s\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.sso = 1;",
+          "answer": "13 active customers can use single sign-on.",
+          "answerable": true,
+          "seconds": 4.76,
+          "tokens": [
+            6067,
+            232,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers\nFROM customers AS c\nJOIN subscriptions AS s ON s.customer_id = c.customer_id\nJOIN plan_features AS pf ON pf.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND pf.sso = 1;",
+          "answer": "13 active customers can use single sign-on.",
+          "answerable": true,
+          "seconds": 5.53,
+          "tokens": [
+            6076,
+            260,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-25",
+      "type": "both",
+      "question": "How many P1 tickets came from customers whose P1 response clock runs 24/7?",
+      "sections": [
+        "support_sla.txt | First response targets > Business hours versus round the clock"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE plan_id IN (3, 4) AND priority = 'P1'"
+      ],
+      "expected": [
+        10.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT t.ticket_id) AS p1_ticket_count\nFROM tickets AS t\nWHERE t.priority = 'P1'\n  AND EXISTS (\n      SELECT 1\n      FROM subscriptions AS s\n      JOIN plan_features AS f ON f.plan_id = s.plan_id\n      WHERE s.customer_id = t.customer_id\n        AND f.p1_target_24x7 = 1\n  );",
+          "answer": "10 P1 tickets came from customers whose P1 response clock runs 24/7.",
+          "answerable": true,
+          "seconds": 5.19,
+          "tokens": [
+            6126,
+            354,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS p1_ticket_count\nFROM tickets t\nJOIN subscriptions s USING (customer_id)\nJOIN plan_features f USING (plan_id)\nWHERE t.priority = 'P1'\n  AND f.p1_target_24x7 = 1;",
+          "answer": "10 P1 tickets came from customers whose P1 response clock runs 24/7.",
+          "answerable": true,
+          "seconds": 5.79,
+          "tokens": [
+            6094,
+            360,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS p1_ticket_count\nFROM tickets t\nJOIN subscriptions s USING (customer_id)\nJOIN plan_features f USING (plan_id)\nWHERE t.priority = 'P1'\n  AND f.p1_target_24x7 = 1;",
+          "answer": "10 P1 tickets came from customers whose P1 response clock runs 24/7.",
+          "answerable": true,
+          "seconds": 7.23,
+          "tokens": [
+            6094,
+            358,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-26",
+      "type": "both",
+      "question": "How many closed tickets got a survey score bad enough to trigger a team lead review?",
+      "sections": [
+        "support_sla.txt | Customer satisfaction"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets WHERE status = 'closed' AND csat IN (1, 2)"
+      ],
+      "expected": [
+        26.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM ticket_sla\nWHERE status = 'closed'\n  AND needs_team_lead_review = 1;",
+          "answer": "26 closed tickets got a survey score bad enough to trigger a team lead review.",
+          "answerable": true,
+          "seconds": 5.28,
+          "tokens": [
+            6063,
+            290,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM ticket_sla\nWHERE status = 'closed'\n  AND needs_team_lead_review = 1;",
+          "answer": "26 closed tickets got a survey score bad enough to trigger a team lead review.",
+          "answerable": true,
+          "seconds": 7.58,
+          "tokens": [
+            6063,
+            360,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS ticket_count\nFROM ticket_sla\nWHERE status = 'closed'\n  AND needs_team_lead_review = 1;",
+          "answer": "26 closed tickets got a survey score bad enough to trigger a team lead review.",
+          "answerable": true,
+          "seconds": 5.62,
+          "tokens": [
+            6063,
+            299,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-27",
+      "type": "both",
+      "question": "Did support meet its quarterly satisfaction goal in Q2 2026?",
+      "sections": [
+        "support_sla.txt | Customer satisfaction"
+      ],
+      "references": [
+        "SELECT CASE WHEN AVG(csat) >= 4.2 THEN 'Yes' ELSE 'No' END FROM tickets WHERE opened_at >= '2026-04-01' AND opened_at < '2026-07-01'"
+      ],
+      "expected": [
+        "No"
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "quarterly satisfaction goal"
+          ],
+          "sections": [
+            "support_sla.txt | Customer satisfaction",
+            "support_sla.txt | Escalation",
+            "support_sla.txt | First response targets > Targets by plan"
+          ],
+          "sql": "SELECT\n    CASE WHEN AVG(csat) >= 4.2 THEN 'Yes' ELSE 'No' END AS met_quarterly_satisfaction_goal,\n    ROUND(AVG(csat), 2) AS average_csat\nFROM tickets\nWHERE status = 'closed'\n  AND csat IS NOT NULL\n  AND resolved_at >= '2026-04-01'\n  AND resolved_at < '2026-07-01';",
+          "answer": "No. Support's average satisfaction score in Q2 2026 was 4.02, below the quarterly goal of at least 4.2.",
+          "answerable": true,
+          "seconds": 8.33,
+          "tokens": [
+            6705,
+            723,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "quarterly satisfaction goal"
+          ],
+          "sections": [
+            "support_sla.txt | Customer satisfaction",
+            "support_sla.txt | Escalation",
+            "support_sla.txt | First response targets > Targets by plan"
+          ],
+          "sql": "WITH q2 AS (\n    SELECT AVG(csat) AS average_csat\n    FROM tickets\n    WHERE resolved_at >= '2026-04-01'\n      AND resolved_at < '2026-07-01'\n      AND csat IS NOT NULL\n)\nSELECT average_csat,\n       CASE\n           WHEN average_csat IS NULL THEN 'No survey responses'\n           WHEN average_csat >= 4.2 THEN 'Yes'\n           ELSE 'No'\n       END AS met_quarterly_goal\nFROM q2;",
+          "answer": "No. The average satisfaction score in Q2 2026 was 4.023255813953488, below the quarterly goal of at least 4.2.",
+          "answerable": true,
+          "seconds": 8.33,
+          "tokens": [
+            6724,
+            597,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "quarterly satisfaction goal"
+          ],
+          "sections": [
+            "support_sla.txt | Customer satisfaction",
+            "support_sla.txt | Escalation",
+            "support_sla.txt | First response targets > Targets by plan"
+          ],
+          "sql": "SELECT\n    AVG(csat) AS average_csat,\n    CASE\n        WHEN AVG(csat) >= 4.2 THEN 'Yes'\n        WHEN AVG(csat) IS NULL THEN 'No survey responses'\n        ELSE 'No'\n    END AS met_quarterly_goal\nFROM tickets\nWHERE status = 'closed'\n  AND resolved_at >= '2026-04-01'\n  AND resolved_at < '2026-07-01';",
+          "answer": "No. Support's average CSAT in Q2 2026 was 4.023255813953488, below the quarterly goal of at least 4.2.",
+          "answerable": true,
+          "seconds": 8.91,
+          "tokens": [
+            6709,
+            789,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-28",
+      "type": "both",
+      "question": "How many active customers can't use scheduled reports at all?",
+      "sections": [
+        "product_handbook.txt | Dashboards and reports > Scheduled reports"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 1"
+      ],
+      "expected": [
+        18.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers_without_scheduled_reports\nFROM customers c\nJOIN subscriptions s ON s.customer_id = c.customer_id\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.scheduled_reports = 0;",
+          "answer": "18 active customers can't use scheduled reports at all.",
+          "answerable": true,
+          "seconds": 5.53,
+          "tokens": [
+            6085,
+            277,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_without_scheduled_reports\nFROM subscriptions s\nJOIN plan_features f USING (plan_id)\nWHERE s.status = 'active'\n  AND f.scheduled_reports = 0;",
+          "answer": "18 active customers can't use scheduled reports at all.",
+          "answerable": true,
+          "seconds": 5.02,
+          "tokens": [
+            6069,
+            239,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers_without_scheduled_reports\nFROM customers AS c\nJOIN subscriptions AS s ON s.customer_id = c.customer_id\nJOIN plan_features AS pf ON pf.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND pf.scheduled_reports = 0;",
+          "answer": "18 active customers can't use scheduled reports at all.",
+          "answerable": true,
+          "seconds": 6.0,
+          "tokens": [
+            6088,
+            301,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-29",
+      "type": "both",
+      "question": "How many cancelled customers have had their data permanently deleted by now?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Plan changes > Cancellation"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'cancelled' AND julianday(end_date) + 30 < julianday((SELECT today FROM clock))",
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'cancelled' AND julianday(end_date) + 30 < julianday((SELECT today FROM clock))"
+      ],
+      "expected": [
+        11.0,
+        11.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS cancelled_customers_data_deleted\nFROM subscription_dates\nWHERE status = 'cancelled'\n  AND data_deleted = 1;",
+          "answer": "11 cancelled customers have had their data permanently deleted by now.",
+          "answerable": true,
+          "seconds": 5.6,
+          "tokens": [
+            6060,
+            268,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS cancelled_customers_data_deleted\nFROM subscription_dates\nWHERE status = 'cancelled'\n  AND data_deleted = 1;",
+          "answer": "11 cancelled customers have had their data permanently deleted by now.",
+          "answerable": true,
+          "seconds": 5.96,
+          "tokens": [
+            6060,
+            222,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS deleted_cancelled_customers\nFROM subscription_dates\nWHERE status = 'cancelled'\n  AND data_deleted = 1;",
+          "answer": "11 cancelled customers have had their data permanently deleted by now.",
+          "answerable": true,
+          "seconds": 4.82,
+          "tokens": [
+            6059,
+            277,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-30",
+      "type": "both",
+      "question": "How many active customers can set up threshold alerts on their metrics?",
+      "sections": [
+        "product_handbook.txt | Dashboards and reports > Alerts"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+      ],
+      "expected": [
+        13.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers\nFROM subscriptions s\nJOIN plan_features f USING (plan_id)\nWHERE s.status = 'active'\n  AND f.metric_alerts = 1;",
+          "answer": "13 active customers can set up threshold alerts on their metrics.",
+          "answerable": true,
+          "seconds": 4.84,
+          "tokens": [
+            6067,
+            248,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers\nFROM customers c\nJOIN subscriptions s ON s.customer_id = c.customer_id\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.metric_alerts = 1;",
+          "answer": "13 active customers can set up threshold alerts on their metrics.",
+          "answerable": true,
+          "seconds": 4.73,
+          "tokens": [
+            6083,
+            349,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_with_metric_alerts\nFROM subscriptions AS s\nJOIN plan_features AS f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.metric_alerts = 1;",
+          "answer": "13 active customers can set up threshold alerts on their metrics.",
+          "answerable": true,
+          "seconds": 4.6,
+          "tokens": [
+            6081,
+            253,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-31",
+      "type": "both",
+      "question": "How many active customers have an audit log?",
+      "sections": [
+        "product_handbook.txt | Security and administration > Audit log"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 4"
+      ],
+      "expected": [
+        5.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers_with_audit_log\nFROM customers AS c\nJOIN subscriptions AS s ON s.customer_id = c.customer_id\nJOIN plan_features AS pf ON pf.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND pf.audit_log = 1;",
+          "answer": "5 active customers have an audit log.",
+          "answerable": true,
+          "seconds": 6.7,
+          "tokens": [
+            6081,
+            258,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_with_audit_log\nFROM subscriptions s\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.audit_log = 1;",
+          "answer": "5 active customers have an audit log.",
+          "answerable": true,
+          "seconds": 5.0,
+          "tokens": [
+            6066,
+            225,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers_with_audit_log\nFROM subscriptions s\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.audit_log = 1;",
+          "answer": "5 active customers have an audit log.",
+          "answerable": true,
+          "seconds": 5.97,
+          "tokens": [
+            6066,
+            227,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-32",
+      "type": "both",
+      "question": "How many annual subscriptions renew in November 2026?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Refunds > Annual plans"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND billing_cycle = 'annual' AND strftime('%m', start_date) = '11' AND start_date < '2026-11-01'"
+      ],
+      "expected": [
+        2.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS annual_subscriptions_renewing\nFROM subscription_dates\nWHERE billing_cycle = 'annual'\n  AND next_renewal_date >= '2026-11-01'\n  AND next_renewal_date < '2026-12-01';",
+          "answer": "2 annual subscriptions renew in November 2026.",
+          "answerable": true,
+          "seconds": 5.16,
+          "tokens": [
+            6074,
+            234,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS annual_subscriptions_renewing\nFROM subscription_dates\nWHERE billing_cycle = 'annual'\n  AND next_renewal_date >= '2026-11-01'\n  AND next_renewal_date < '2026-12-01';",
+          "answer": "2 annual subscriptions renew in November 2026.",
+          "answerable": true,
+          "seconds": 4.5,
+          "tokens": [
+            6074,
+            274,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS annual_subscriptions_renewing\nFROM subscription_dates\nWHERE billing_cycle = 'annual'\n  AND next_renewal_date >= '2026-11-01'\n  AND next_renewal_date < '2026-12-01';",
+          "answer": "2 annual subscriptions renew in November 2026.",
+          "answerable": true,
+          "seconds": 5.17,
+          "tokens": [
+            6074,
+            283,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-33",
+      "type": "both",
+      "question": "How many customers have an account that is read-only right now because of unpaid invoices?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Invoices and payment > Overdue invoices"
+      ],
+      "references": [
+        "SELECT COUNT(DISTINCT customer_id) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 14 AND julianday((SELECT today FROM clock)) - julianday(due_date) <= 45"
+      ],
+      "expected": [
+        4.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count\nFROM invoice_aging\nWHERE account_effect = 'read-only';",
+          "answer": "4 customers have an account that is read-only right now because of unpaid invoices.",
+          "answerable": true,
+          "seconds": 5.91,
+          "tokens": [
+            6059,
+            450,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count\nFROM invoice_aging\nWHERE account_effect = 'read-only';",
+          "answer": "4 customers have an account that is read-only right now because of unpaid invoices.",
+          "answerable": true,
+          "seconds": 5.34,
+          "tokens": [
+            6059,
+            386,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count\nFROM invoice_aging\nWHERE account_effect = 'read-only';",
+          "answer": "4 customers have a read-only account because of unpaid invoices.",
+          "answerable": true,
+          "seconds": 7.08,
+          "tokens": [
+            6059,
+            550,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-34",
+      "type": "both",
+      "question": "How many P2 tickets missed their first response target?",
+      "sections": [
+        "support_sla.txt | First response targets > Targets by plan"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE priority = 'P2' AND first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+      ],
+      "expected": [
+        28.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS missed_p2_tickets\nFROM ticket_sla\nWHERE priority = 'P2'\n  AND missed_target = 1;",
+          "answer": "28 P2 tickets missed their first response target.",
+          "answerable": true,
+          "seconds": 5.06,
+          "tokens": [
+            6050,
+            236,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS missed_p2_tickets\nFROM ticket_sla\nWHERE priority = 'P2'\n  AND missed_target = 1;",
+          "answer": "28 P2 tickets missed their first response target.",
+          "answerable": true,
+          "seconds": 4.72,
+          "tokens": [
+            6050,
+            197,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS missed_p2_tickets\nFROM ticket_sla\nWHERE priority = 'P2'\n  AND missed_target = 1;",
+          "answer": "28 P2 tickets missed their first response target.",
+          "answerable": true,
+          "seconds": 4.04,
+          "tokens": [
+            6050,
+            194,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-35",
+      "type": "both",
+      "question": "How many tickets in total were escalated to the duty manager?",
+      "sections": [
+        "support_sla.txt | Escalation"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+      ],
+      "expected": [
+        99.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS escalated_tickets\nFROM ticket_sla\nWHERE missed_target = 1;",
+          "answer": "A total of 99 tickets were escalated to the duty manager.",
+          "answerable": true,
+          "seconds": 8.25,
+          "tokens": [
+            6046,
+            554,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "escalated to the duty manager"
+          ],
+          "sections": [
+            "support_sla.txt | Escalation",
+            "support_sla.txt | Ticket priorities > Who sets the priority",
+            "support_sla.txt | First response targets > Resolution"
+          ],
+          "sql": "SELECT COUNT(*) AS escalated_ticket_count\nFROM ticket_sla\nWHERE missed_target = 1;",
+          "answer": "99 tickets in total were escalated to the duty manager.",
+          "answerable": true,
+          "seconds": 10.97,
+          "tokens": [
+            6406,
+            953,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COUNT(*) AS escalated_ticket_count\nFROM ticket_sla\nWHERE missed_target = 1;",
+          "answer": "99 tickets were escalated to the duty manager.",
+          "answerable": true,
+          "seconds": 6.23,
+          "tokens": [
+            6046,
+            511,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-36",
+      "type": "both",
+      "question": "How many active customers keep their query history for at least a year?",
+      "sections": [
+        "product_handbook.txt | Data retention"
+      ],
+      "references": [
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3)",
+        "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3, 4)"
+      ],
+      "expected": [
+        26.0,
+        31.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "Enterprise query-history retention period"
+          ],
+          "sections": [
+            "product_handbook.txt | Data retention",
+            "pricing_and_refund_policy.txt | Plan changes > Cancellation",
+            "product_handbook.txt | Security and administration > Audit log"
+          ],
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers\nFROM customers c\nJOIN subscriptions s USING (customer_id)\nJOIN plan_features f USING (plan_id)\nWHERE s.status = 'active'\n  AND f.retention_days >= 365;",
+          "answer": "There are 26 active customers who keep their query history for at least a year.",
+          "answerable": true,
+          "seconds": 13.48,
+          "tokens": [
+            6364,
+            1295,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "Enterprise query-history retention (the per-contract value)"
+          ],
+          "sections": [
+            "product_handbook.txt | Data retention",
+            "pricing_and_refund_policy.txt | Plan changes > Cancellation",
+            "product_handbook.txt | Security and administration > Audit log"
+          ],
+          "sql": "SELECT COUNT(DISTINCT c.customer_id) AS active_customers\nFROM customers c\nJOIN subscriptions s ON s.customer_id = c.customer_id\nJOIN plan_features f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.retention_days >= 365;",
+          "answer": "There are 26 active customers who keep their query history for at least a year.",
+          "answerable": true,
+          "seconds": 9.55,
+          "tokens": [
+            6372,
+            625,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": true,
+          "answer_ok": true,
+          "route": "both",
+          "missing_from_db": [
+            "Enterprise query-history retention period (stored as NULL because it is determined by contract)"
+          ],
+          "sections": [
+            "product_handbook.txt | Data retention",
+            "pricing_and_refund_policy.txt | Plan changes > Cancellation",
+            "product_handbook.txt | Security and administration > Audit log"
+          ],
+          "sql": "SELECT COUNT(DISTINCT s.customer_id) AS active_customers\nFROM subscriptions AS s\nJOIN plan_features AS f ON f.plan_id = s.plan_id\nWHERE s.status = 'active'\n  AND f.retention_days >= 365;",
+          "answer": "26 active customers keep their query history for at least a year.",
+          "answerable": true,
+          "seconds": 10.44,
+          "tokens": [
+            6362,
+            625,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-37",
+      "type": "both",
+      "question": "What is the total overdue amount on accounts that are read-only or suspended?",
+      "sections": [
+        "pricing_and_refund_policy.txt | Invoices and payment > Overdue invoices"
+      ],
+      "references": [
+        "SELECT SUM(amount_usd) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 14"
+      ],
+      "expected": [
+        812.0
+      ],
+      "runs": [
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COALESCE(SUM(amount_usd), 0) AS total_overdue_amount_usd\nFROM invoice_aging\nWHERE account_effect IN ('read-only', 'suspended');",
+          "answer": "The total overdue amount on accounts that are read-only or suspended is 812.0 USD.",
+          "answerable": true,
+          "seconds": 5.63,
+          "tokens": [
+            6072,
+            275,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COALESCE(SUM(amount_usd), 0) AS total_overdue_amount\nFROM invoice_aging\nWHERE account_effect IN ('read-only', 'suspended');",
+          "answer": "The total overdue amount on accounts that are read-only or suspended is 812.0.",
+          "answerable": true,
+          "seconds": 5.63,
+          "tokens": [
+            6068,
+            273,
+            0
+          ]
+        },
+        {
+          "route_ok": true,
+          "hit": null,
+          "answer_ok": true,
+          "route": "sql",
+          "missing_from_db": [],
+          "sections": null,
+          "sql": "SELECT COALESCE(SUM(amount_usd), 0) AS total_overdue_amount_usd\nFROM invoice_aging\nWHERE account_effect IN ('read-only', 'suspended');",
+          "answer": "The total overdue amount on accounts that are read-only or suspended is 812.0 USD.",
+          "answerable": true,
+          "seconds": 5.6,
+          "tokens": [
+            6072,
+            247,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-38",
+      "type": "none",
+      "question": "What is the name of the Nimbus Analytics CEO?",
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": null,
+          "hit": null,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | What Nimbus Analytics does",
+            "pricing_and_refund_policy.txt | Scope",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "The context does not state the name of the Nimbus Analytics CEO.",
+          "answerable": false,
+          "seconds": 4.14,
+          "tokens": [
+            2578,
+            65,
+            0
+          ]
+        },
+        {
+          "route_ok": null,
+          "hit": null,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | What Nimbus Analytics does",
+            "pricing_and_refund_policy.txt | Scope",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "The context does not state the name of the Nimbus Analytics CEO.",
+          "answerable": false,
+          "seconds": 4.14,
+          "tokens": [
+            2578,
+            58,
+            0
+          ]
+        },
+        {
+          "route_ok": null,
+          "hit": null,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "product_handbook.txt | What Nimbus Analytics does",
+            "pricing_and_refund_policy.txt | Scope",
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview"
+          ],
+          "sql": null,
+          "answer": "The context does not contain the name of the Nimbus Analytics CEO.",
+          "answerable": false,
+          "seconds": 3.79,
+          "tokens": [
+            2578,
+            58,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-39",
+      "type": "none",
+      "question": "Does Nimbus Analytics offer a discount for non-profit organisations?",
+      "expected": null,
+      "runs": [
+        {
+          "route_ok": null,
+          "hit": null,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "pricing_and_refund_policy.txt | Scope",
+            "product_handbook.txt | What Nimbus Analytics does"
+          ],
+          "sql": null,
+          "answer": "The provided context does not say whether Nimbus Analytics offers a discount for non-profit organisations.",
+          "answerable": false,
+          "seconds": 3.11,
+          "tokens": [
+            2580,
+            72,
+            0
+          ]
+        },
+        {
+          "route_ok": null,
+          "hit": null,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "pricing_and_refund_policy.txt | Scope",
+            "product_handbook.txt | What Nimbus Analytics does"
+          ],
+          "sql": null,
+          "answer": "The context does not say whether Nimbus Analytics offers a discount for non-profit organisations.",
+          "answerable": false,
+          "seconds": 3.11,
+          "tokens": [
+            2580,
+            118,
+            0
+          ]
+        },
+        {
+          "route_ok": null,
+          "hit": null,
+          "answer_ok": true,
+          "route": "docs",
+          "missing_from_db": [],
+          "sections": [
+            "pricing_and_refund_policy.txt | Plans and list prices > Plan overview",
+            "pricing_and_refund_policy.txt | Scope",
+            "product_handbook.txt | What Nimbus Analytics does"
+          ],
+          "sql": null,
+          "answer": "The context does not say whether Nimbus Analytics offers a discount for non-profit organisations.",
+          "answerable": false,
+          "seconds": 4.06,
+          "tokens": [
+            2580,
+            68,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "docs": {
+      "questions": 10,
+      "answer": [
+        30,
+        30
+      ],
+      "route": [
+        30,
+        30
+      ],
+      "hit@3": [
+        30,
+        30
+      ],
+      "cost_per_answer": 0.0003122133333333334,
+      "seconds_per_answer": 3.841333333333333
+    },
+    "all": {
+      "questions": 39,
+      "answer": [
+        115,
+        117
+      ],
+      "route": [
+        111,
+        111
+      ],
+      "hit@3": [
+        38,
+        38
+      ],
+      "cost_per_answer": 0.0006388521367521368,
+      "seconds_per_answer": 5.365726495726496
+    },
+    "sql": {
+      "questions": 6,
+      "answer": [
+        16,
+        18
+      ],
+      "route": [
+        18,
+        18
+      ],
+      "hit@3": null,
+      "cost_per_answer": 0.0007372555555555556,
+      "seconds_per_answer": 5.561111111111111
+    },
+    "both": {
+      "questions": 21,
+      "answer": [
+        63,
+        63
+      ],
+      "route": [
+        63,
+        63
+      ],
+      "hit@3": [
+        8,
+        8
+      ],
+      "cost_per_answer": 0.0007990761904761906,
+      "seconds_per_answer": 6.192063492063492
+    },
+    "none": {
+      "questions": 2,
+      "answer": [
+        6,
+        6
+      ],
+      "route": null,
+      "hit@3": null,
+      "cost_per_answer": 0.0002944833333333333,
+      "seconds_per_answer": 3.7249999999999996
+    }
+  }
+}
