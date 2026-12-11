@@ -42,6 +42,13 @@ questions the sources can't answer. In the capstone, an answer of 116 escalated 
 count was 38) got Answer Relevance 1.00 and Context Relevance 1.00 from the judge. A judge checks
 the answer against the context, not the context against the truth.
 
+Measured again in this project (`eval/triad.py`, gpt-4o-mini judging gpt-6-luna, one run of dev and
+held-out): the judge gave 1.00 on all three measures to "0 outage tickets" (the SQL filtered on a
+category that doesn't exist; the right answer is 22), and scored 23 of 68 right answers below 0.67:
+counts filtered on a view column whose name it couldn't tie to the question, and correct refusals,
+which answer relevance always scores near 0. Groundedness, context relevance and answer relevance
+are kept as a report, next to the ground truth.
+
 ## Dev and held-out sets (phase 2)
 
 Changes are chosen on `eval/questions/dev.json` only. `held_out.json` (30 questions written for

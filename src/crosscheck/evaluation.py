@@ -111,6 +111,9 @@ def run(set_name: str, runs: int = 1, only: list[str] | None = None, progress=pr
                     "route": state["route"].tool,
                     "missing_from_db": state["route"].missing_from_db,
                     "sections": state.get("sections"),
+                    "contexts": state.get(
+                        "contexts", []
+                    ),  # what the answer was written from (TruLens report)
                     "sql": (state.get("sql") or {}).get("sql"),
                     "answer": state["answer"],
                     "answerable": state.get("answerable"),
