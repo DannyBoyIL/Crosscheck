@@ -4,10 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch: # run everything by hand, including the live eval gate
 
 permissions:
   contents: read
+
+# check is free and deterministic: the browser tests use a fake agent, and the replay gate rescores
+# recorded answers. Only eval-gate calls OpenAI.
 
 jobs:
   check:
@@ -40,3 +43,51 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run ruff check
       - run: uv run pytest
+      - name: Eval gate on recorded answers (free)
+        run: uv run crosscheck gate --replay
+
+  # The live gate: the dev set through the agent, compared with the accepted baseline (eval/gate.json).
+  # It costs about 8 cents, so it runs only on a pull request that touches something that shapes the
+  # answer, or by hand. The job always runs and passes when it skips, so it can be a required check
+  # without holding up unrelated pull requests.
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: changes
+        name: Did anything that shapes the answer change?
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            echo "live=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = pull_request ]; then
+            changed=$(git diff --name-only "origin/$BASE...HEAD" |
+              grep -E '^(src/crosscheck/(agent|config|database|docs|sql|scoring|evaluation|gate)\.py|data/docs/|eval/questions/dev\.json|eval/baselines/|eval/gate\.json|uv\.lock)' || true)
+            echo "$changed"
+            if [ -n "$changed" ]; then echo "live=true"; else echo "live=false"; fi >> "$GITHUB_OUTPUT"
+          else
+            echo "live=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.live != 'true'
+        run: echo "Nothing that shapes the answer changed; live eval skipped." >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.changes.outputs.live == 'true'
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - if: steps.changes.outputs.live == 'true'
+        run: uv sync --locked
+      - if: steps.changes.outputs.live == 'true'
+        name: Live eval gate (about $0.08, about 10 minutes)
+        run: uv run crosscheck gate --live
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - if: always() && steps.changes.outputs.live == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-report
+          path: eval/runs
+          retention-days: 30

@@ -123,3 +123,26 @@ CORS. In development Vite forwards `/api` to uvicorn.
 - **Playwright 1.64**, the same version as Tally's browser tests.
 - **What would change it:** a second screen (history, sign-in) would bring a router; streaming the
   steps as they happen would make the 5-second wait easier, and is the first UI change worth making.
+
+## The eval gate: replay on every push, live when the answer can change (phase 4)
+
+Same shape as Tally's gate, with one change for replays.
+
+- **Replay, free, every push:** the accepted baseline's recorded answers, scored again with today's
+  labels, scorer and database. Nothing in a replay is random, so it has no tolerance: any changed score
+  fails, named by question and run ("dev-11 run 2: answer_ok was True, now False"). A deliberate change
+  is accepted with `crosscheck gate --replay --update`, and shows in the pull request's diff. Tally's
+  replay used the live gate's tolerance, which would let one broken label through.
+- **Live, about 8 cents, only when it can matter:** the dev set, 3 runs per question, when a pull
+  request changes the agent, retrieval, SQL, the database, the documents, the dev labels, the scorer or
+  the locked dependencies. The API, the page and the tests don't trigger it.
+- **Tolerance:** a metric may drop by the baseline's spread between its own runs, or one question,
+  whichever is larger. With 39 questions, one question is 2.6 points.
+- **No tolerance for two things:** an invented answer to a question the sources can't answer, in any
+  run; and retrieval hit@3 under 90%, the point where a reranker comes back (see "No reranker").
+- **Cost only warns** (over 25% more per answer): prices and token counts move for reasons that are
+  not regressions.
+- **Dev, not held-out:** the gate runs on every qualifying pull request, and a set that decides merges
+  is a set being tuned on. Held-out stays for checkpoints.
+- **What would change it:** a live gate that fails on noise more than once a month would need 5 runs
+  per question, at about 13 cents.
