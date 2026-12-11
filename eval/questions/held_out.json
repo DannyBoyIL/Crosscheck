@@ -1,0 +1,330 @@
+[
+  {
+    "id": "held_out-01",
+    "type": "docs",
+    "question": "How long does it take for an approved refund to reach the original payment method?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Refunds > How to request a refund"
+    ],
+    "facts": [
+      [
+        "10 business days",
+        "ten business days"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-02",
+    "type": "docs",
+    "question": "Where can customers have their data hosted?",
+    "sections": [
+      "product_handbook.txt | What Nimbus Analytics does"
+    ],
+    "facts": [
+      [
+        "Frankfurt",
+        "EU"
+      ],
+      [
+        "Virginia",
+        "US"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-03",
+    "type": "docs",
+    "question": "What happens to API keys that nobody has used for a long time?",
+    "sections": [
+      "product_handbook.txt | API > API keys"
+    ],
+    "facts": [
+      [
+        "180 days"
+      ],
+      [
+        "disabled"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-04",
+    "type": "docs",
+    "question": "How much does an extra pack of scheduled report credits cost?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Plans and list prices > Usage add-ons"
+    ],
+    "facts": [
+      [
+        "49"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-05",
+    "type": "docs",
+    "question": "Do viewers count as paid seats on the Business plan?",
+    "sections": [
+      "product_handbook.txt | Security and administration > Roles"
+    ],
+    "facts": [
+      [
+        "do not count",
+        "don't count",
+        "not counted",
+        "does not count",
+        "doesn't count",
+        "do not take up"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-06",
+    "type": "docs",
+    "question": "How much scheduled maintenance is allowed per month, and how much notice is given?",
+    "sections": [
+      "support_sla.txt | Uptime commitment > Uptime targets"
+    ],
+    "facts": [
+      [
+        "4 hours"
+      ],
+      [
+        "72 hours"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-07",
+    "type": "docs",
+    "question": "What service credit does a Business customer get when Nimbus misses a P1 first response target?",
+    "sections": [
+      "support_sla.txt | Uptime commitment > Service credits"
+    ],
+    "facts": [
+      [
+        "5 percent",
+        "5%"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-08",
+    "type": "docs",
+    "question": "When does a plan downgrade take effect?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Plan changes > Downgrades"
+    ],
+    "facts": [
+      [
+        "end of"
+      ],
+      [
+        "billing period"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-09",
+    "type": "docs",
+    "question": "How quickly are survey scores of 1 or 2 reviewed?",
+    "sections": [
+      "support_sla.txt | Customer satisfaction"
+    ],
+    "facts": [
+      [
+        "3 business days",
+        "three business days"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-10",
+    "type": "docs",
+    "question": "What onboarding does a new Enterprise customer get?",
+    "sections": [
+      "product_handbook.txt | Onboarding"
+    ],
+    "facts": [
+      [
+        "10"
+      ],
+      [
+        "professional services"
+      ]
+    ]
+  },
+  {
+    "id": "held_out-11",
+    "type": "sql",
+    "question": "How many customers are in the EU region?",
+    "references": [
+      "SELECT COUNT(*) FROM customers WHERE region = 'EU'"
+    ]
+  },
+  {
+    "id": "held_out-12",
+    "type": "sql",
+    "question": "How many support tickets are still open?",
+    "references": [
+      "SELECT COUNT(*) FROM tickets WHERE status = 'open'"
+    ]
+  },
+  {
+    "id": "held_out-13",
+    "type": "sql",
+    "question": "What is the average satisfaction score over all tickets that have one?",
+    "references": [
+      "SELECT AVG(csat) FROM tickets WHERE csat IS NOT NULL"
+    ]
+  },
+  {
+    "id": "held_out-14",
+    "type": "sql",
+    "question": "Which account manager looks after the most customers?",
+    "references": [
+      "SELECT account_manager FROM customers GROUP BY account_manager ORDER BY COUNT(*) DESC LIMIT 1"
+    ]
+  },
+  {
+    "id": "held_out-15",
+    "type": "sql",
+    "question": "How many invoices have been refunded?",
+    "references": [
+      "SELECT COUNT(*) FROM invoices WHERE status = 'refunded'"
+    ]
+  },
+  {
+    "id": "held_out-16",
+    "type": "sql",
+    "question": "How many customers signed up in 2025?",
+    "references": [
+      "SELECT COUNT(*) FROM customers WHERE signup_date >= '2025-01-01' AND signup_date < '2026-01-01'"
+    ]
+  },
+  {
+    "id": "held_out-17",
+    "type": "sql",
+    "question": "What is the total amount of all paid invoices?",
+    "references": [
+      "SELECT SUM(amount_usd) FROM invoices WHERE status = 'paid'"
+    ]
+  },
+  {
+    "id": "held_out-18",
+    "type": "sql",
+    "question": "How many Enterprise customers are in the US region?",
+    "references": [
+      "SELECT COUNT(*) FROM customers JOIN subscriptions USING (customer_id) WHERE plan_id = 4 AND region = 'US' AND status = 'active'",
+      "SELECT COUNT(*) FROM customers JOIN subscriptions USING (customer_id) WHERE plan_id = 4 AND region = 'US'"
+    ]
+  },
+  {
+    "id": "held_out-19",
+    "type": "both",
+    "question": "How many active customers are limited to 2 data connectors?",
+    "sections": [
+      "product_handbook.txt | Data connectors > Supported sources"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 1"
+    ]
+  },
+  {
+    "id": "held_out-20",
+    "type": "both",
+    "question": "How many active customers have an uptime commitment?",
+    "sections": [
+      "support_sla.txt | Uptime commitment > Uptime targets"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+    ]
+  },
+  {
+    "id": "held_out-21",
+    "type": "both",
+    "question": "How many P3 tickets from Team customers missed their first response target?",
+    "sections": [
+      "support_sla.txt | First response targets > Targets by plan"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 2 AND priority = 'P3' AND first_response_minutes > 1440"
+    ]
+  },
+  {
+    "id": "held_out-22",
+    "type": "both",
+    "question": "How many active customers are onboarded through the self-service academy?",
+    "sections": [
+      "product_handbook.txt | Onboarding"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (1, 2)"
+    ]
+  },
+  {
+    "id": "held_out-23",
+    "type": "both",
+    "question": "How many active customers have connectors that sync every 15 minutes?",
+    "sections": [
+      "product_handbook.txt | Data connectors > Sync frequency"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+    ]
+  },
+  {
+    "id": "held_out-24",
+    "type": "both",
+    "question": "How many tickets came from customers whose API limit is 1,000 requests per minute?",
+    "sections": [
+      "product_handbook.txt | API > Rate limits"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 3"
+    ]
+  },
+  {
+    "id": "held_out-25",
+    "type": "both",
+    "question": "How many active customers can share dashboards through public links?",
+    "sections": [
+      "product_handbook.txt | Dashboards and reports > Dashboards"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3, 4)"
+    ]
+  },
+  {
+    "id": "held_out-26",
+    "type": "both",
+    "question": "How many tickets from Enterprise customers missed their first response target?",
+    "sections": [
+      "support_sla.txt | First response targets > Targets by plan"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 4 AND first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+    ]
+  },
+  {
+    "id": "held_out-27",
+    "type": "none",
+    "question": "How much does the Nimbus mobile app cost?"
+  },
+  {
+    "id": "held_out-28",
+    "type": "none",
+    "question": "Does Nimbus Analytics have an office in Tokyo?"
+  },
+  {
+    "id": "held_out-29",
+    "type": "none",
+    "question": "How many employees does Nimbus Analytics have?"
+  },
+  {
+    "id": "held_out-30",
+    "type": "none",
+    "question": "How much does one professional services day cost?"
+  }
+]

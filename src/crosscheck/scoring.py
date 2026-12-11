@@ -1,8 +1,6 @@
 """Checking an answer against reference queries (ported from the capstone).
 
-A plain check, not a judge: the answer passes if its first number (years and "Q2" skipped,
-"forty-one" read as 41) equals a reference result; a Yes/No reference passes if the answer
-starts with it. It can miss an answer that is right but phrased oddly - read the failures.
+Plain checks, not a judge. They can miss an answer that is right but phrased oddly: read the failures.
 """
 
 import re
@@ -28,14 +26,16 @@ def word_number(word):
 
 
 def first_number(answer):
-    tokens = re.findall(
-        r"(?<![\w.])(\d+(?:\.\d+)?|[A-Za-z]+(?:-[A-Za-z]+)?)(?![\w.]?\d)", answer.replace(",", "")
-    )
-    for token in tokens:
+    """The answer's first number, years skipped. Digits win over number words: in "tickets that
+    have one ... 4.03", the answer is 4.03, not 1. Words count only when there are no digits
+    ("forty-one tickets")."""
+    text = answer.replace(",", "")
+    for token in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.]?\d)", text):
+        if not re.fullmatch(r"20\d\d", token):
+            return float(token)
+    for token in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)?", text):
         if word_number(token) is not None:
             return float(word_number(token))
-        if re.fullmatch(r"\d+(\.\d+)?", token) and not re.fullmatch(r"20\d\d", token):
-            return float(token)
     return None
 
 
@@ -49,7 +49,18 @@ def reference_values(queries):
 
 
 def is_right(answer, expected):
+    """Numbers: the answer's first number equals any reference. Yes/No: the answer starts with it.
+    Other text (a plan or a person): the answer contains it."""
     if isinstance(expected[0], str):
-        return answer.lower().startswith(expected[0].lower())
+        if expected[0].lower() in ("yes", "no"):
+            return answer.strip().lower().startswith(expected[0].lower())
+        return any(value.lower() in answer.lower() for value in expected)
     number = first_number(answer)
     return number is not None and any(abs(number - value) < 0.01 for value in expected)
+
+
+def has_facts(answer, facts):
+    """Docs answers: every group of facts must appear, each group listing accepted spellings.
+    Thousands separators are ignored, so "1,000" matches "1000"."""
+    text = re.sub(r"(?<=\d),(?=\d)", "", answer.lower())
+    return all(any(re.sub(r"(?<=\d),(?=\d)", "", fact.lower()) in text for fact in group) for group in facts)

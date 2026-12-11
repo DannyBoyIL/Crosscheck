@@ -1,0 +1,451 @@
+[
+  {
+    "id": "dev-01",
+    "type": "docs",
+    "question": "What happens if I need more seats than my current plan allows?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Plans and list prices > Extra seats"
+    ],
+    "facts": [
+      [
+        "next plan",
+        "higher plan",
+        "upgrade"
+      ]
+    ]
+  },
+  {
+    "id": "dev-02",
+    "type": "docs",
+    "question": "Can I get a refund if I cancel my annual subscription after 30 days?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Refunds > Annual plans"
+    ],
+    "facts": [
+      [
+        "not refundable",
+        "non-refundable",
+        "not eligible",
+        "no refund",
+        "not be refunded",
+        "cannot get a refund",
+        "can't get a refund",
+        "cannot receive a refund"
+      ]
+    ]
+  },
+  {
+    "id": "dev-03",
+    "type": "docs",
+    "question": "How does Nimbus handle failed credit card payments?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Invoices and payment > Failed card payments"
+    ],
+    "facts": [
+      [
+        "retr"
+      ],
+      [
+        "5 days",
+        "5 day"
+      ]
+    ]
+  },
+  {
+    "id": "dev-04",
+    "type": "docs",
+    "question": "If I upgrade my plan, when will the new pricing take effect?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Plan changes > Upgrades"
+    ],
+    "facts": [
+      [
+        "immediately"
+      ]
+    ]
+  },
+  {
+    "id": "dev-05",
+    "type": "docs",
+    "question": "What support options are available for Team plan customers?",
+    "sections": [
+      "support_sla.txt | Support channels"
+    ],
+    "facts": [
+      [
+        "live chat"
+      ],
+      [
+        "email"
+      ]
+    ]
+  },
+  {
+    "id": "dev-06",
+    "type": "docs",
+    "question": "How does Nimbus Analytics define a P1 ticket?",
+    "sections": [
+      "support_sla.txt | Ticket priorities > Priority definitions"
+    ],
+    "facts": [
+      [
+        "down"
+      ],
+      [
+        "workaround"
+      ]
+    ]
+  },
+  {
+    "id": "dev-07",
+    "type": "docs",
+    "question": "What happens if a first response target is not met for a ticket?",
+    "sections": [
+      "support_sla.txt | Escalation"
+    ],
+    "facts": [
+      [
+        "duty manager"
+      ]
+    ]
+  },
+  {
+    "id": "dev-08",
+    "type": "docs",
+    "question": "What is the uptime commitment for Business plan customers?",
+    "sections": [
+      "support_sla.txt | Uptime commitment > Uptime targets"
+    ],
+    "facts": [
+      [
+        "99.9%",
+        "99.9 percent"
+      ]
+    ]
+  },
+  {
+    "id": "dev-09",
+    "type": "docs",
+    "question": "How often do data connectors sync for Team accounts?",
+    "sections": [
+      "product_handbook.txt | Data connectors > Sync frequency"
+    ],
+    "facts": [
+      [
+        "every hour",
+        "hourly",
+        "1 hour",
+        "one hour"
+      ]
+    ]
+  },
+  {
+    "id": "dev-10",
+    "type": "docs",
+    "question": "How many API requests can a Business account make per minute?",
+    "sections": [
+      "product_handbook.txt | API > Rate limits"
+    ],
+    "facts": [
+      [
+        "1000"
+      ]
+    ]
+  },
+  {
+    "id": "dev-11",
+    "type": "sql",
+    "question": "How many active subscriptions do we currently have?",
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active'"
+    ]
+  },
+  {
+    "id": "dev-12",
+    "type": "sql",
+    "question": "Which plan has the highest number of active subscriptions?",
+    "references": [
+      "SELECT 'Team'",
+      "SELECT 'Starter'"
+    ],
+    "note": "Team and Starter tie at 18 active subscriptions: either name is right."
+  },
+  {
+    "id": "dev-13",
+    "type": "sql",
+    "question": "What is the total amount of overdue invoices?",
+    "references": [
+      "SELECT SUM(amount_usd) FROM invoices WHERE status = 'overdue'"
+    ]
+  },
+  {
+    "id": "dev-14",
+    "type": "sql",
+    "question": "How many tickets from Business customers received a customer satisfaction score of 1 or 2?",
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 3 AND csat IN (1, 2)"
+    ]
+  },
+  {
+    "id": "dev-15",
+    "type": "sql",
+    "question": "What is the total number of overdue invoices for customers on the Team plan?",
+    "references": [
+      "SELECT COUNT(*) FROM invoices JOIN subscriptions USING (customer_id) WHERE plan_id = 2 AND invoices.status = 'overdue'",
+      "SELECT COUNT(*) FROM invoices JOIN subscriptions USING (customer_id) WHERE plan_id = 2 AND invoices.status = 'overdue' AND subscriptions.status = 'active'"
+    ],
+    "note": "'Customers on the Team plan' can mean all of them (3) or only active ones (2): both are right."
+  },
+  {
+    "id": "dev-16",
+    "type": "sql",
+    "question": "How many tickets were opened last month?",
+    "references": [
+      "SELECT COUNT(*) FROM tickets WHERE opened_at >= '2026-09-01' AND opened_at < '2026-10-01'"
+    ]
+  },
+  {
+    "id": "dev-17",
+    "type": "both",
+    "question": "What is the total number of tickets categorized as outages?",
+    "sections": [
+      "support_sla.txt | Ticket priorities > Priority definitions"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets WHERE priority = 'P1'"
+    ]
+  },
+  {
+    "id": "dev-18",
+    "type": "both",
+    "question": "How many P1 tickets from Enterprise customers missed their first response target?",
+    "sections": [
+      "support_sla.txt | First response targets > Targets by plan"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE plan_id = 4 AND priority = 'P1' AND first_response_minutes > 15"
+    ]
+  },
+  {
+    "id": "dev-19",
+    "type": "both",
+    "question": "What is the total number of P3 tickets that were escalated due to missed first response targets?",
+    "sections": [
+      "support_sla.txt | First response targets > Targets by plan",
+      "support_sla.txt | Escalation"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING (customer_id) WHERE priority = 'P3' AND first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+    ]
+  },
+  {
+    "id": "dev-20",
+    "type": "both",
+    "question": "How many annual subscribers are still inside the window for a pro-rata refund today?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Refunds > Annual plans"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND billing_cycle = 'annual' AND CAST(julianday((SELECT today FROM clock)) - julianday(start_date) AS INT) % 365 <= 30"
+    ]
+  },
+  {
+    "id": "dev-21",
+    "type": "both",
+    "question": "How many customers are overdue long enough that their account should be suspended?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Invoices and payment > Overdue invoices"
+    ],
+    "references": [
+      "SELECT COUNT(DISTINCT customer_id) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 45"
+    ]
+  },
+  {
+    "id": "dev-22",
+    "type": "both",
+    "question": "How many tickets were filed by customers who don't get live chat?",
+    "sections": [
+      "support_sla.txt | Support channels"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE plan_id = 1"
+    ]
+  },
+  {
+    "id": "dev-23",
+    "type": "both",
+    "question": "How many active customers are allowed to phone support?",
+    "sections": [
+      "support_sla.txt | Support channels"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 4"
+    ]
+  },
+  {
+    "id": "dev-24",
+    "type": "both",
+    "question": "How many active customers can use single sign-on?",
+    "sections": [
+      "product_handbook.txt | Security and administration > Single sign-on"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+    ]
+  },
+  {
+    "id": "dev-25",
+    "type": "both",
+    "question": "How many P1 tickets came from customers whose P1 response clock runs 24/7?",
+    "sections": [
+      "support_sla.txt | First response targets > Business hours versus round the clock"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE plan_id IN (3, 4) AND priority = 'P1'"
+    ]
+  },
+  {
+    "id": "dev-26",
+    "type": "both",
+    "question": "How many closed tickets got a survey score bad enough to trigger a team lead review?",
+    "sections": [
+      "support_sla.txt | Customer satisfaction"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets WHERE status = 'closed' AND csat IN (1, 2)"
+    ]
+  },
+  {
+    "id": "dev-27",
+    "type": "both",
+    "question": "Did support meet its quarterly satisfaction goal in Q2 2026?",
+    "sections": [
+      "support_sla.txt | Customer satisfaction"
+    ],
+    "references": [
+      "SELECT CASE WHEN AVG(csat) >= 4.2 THEN 'Yes' ELSE 'No' END FROM tickets WHERE opened_at >= '2026-04-01' AND opened_at < '2026-07-01'"
+    ]
+  },
+  {
+    "id": "dev-28",
+    "type": "both",
+    "question": "How many active customers can't use scheduled reports at all?",
+    "sections": [
+      "product_handbook.txt | Dashboards and reports > Scheduled reports"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 1"
+    ]
+  },
+  {
+    "id": "dev-29",
+    "type": "both",
+    "question": "How many cancelled customers have had their data permanently deleted by now?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Plan changes > Cancellation"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'cancelled' AND julianday(end_date) + 30 < julianday((SELECT today FROM clock))",
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'cancelled' AND julianday(end_date) + 30 < julianday((SELECT today FROM clock))"
+    ]
+  },
+  {
+    "id": "dev-30",
+    "type": "both",
+    "question": "How many active customers can set up threshold alerts on their metrics?",
+    "sections": [
+      "product_handbook.txt | Dashboards and reports > Alerts"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (3, 4)"
+    ]
+  },
+  {
+    "id": "dev-31",
+    "type": "both",
+    "question": "How many active customers have an audit log?",
+    "sections": [
+      "product_handbook.txt | Security and administration > Audit log"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id = 4"
+    ]
+  },
+  {
+    "id": "dev-32",
+    "type": "both",
+    "question": "How many annual subscriptions renew in November 2026?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Refunds > Annual plans"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND billing_cycle = 'annual' AND strftime('%m', start_date) = '11' AND start_date < '2026-11-01'"
+    ]
+  },
+  {
+    "id": "dev-33",
+    "type": "both",
+    "question": "How many customers have an account that is read-only right now because of unpaid invoices?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Invoices and payment > Overdue invoices"
+    ],
+    "references": [
+      "SELECT COUNT(DISTINCT customer_id) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 14 AND julianday((SELECT today FROM clock)) - julianday(due_date) <= 45"
+    ]
+  },
+  {
+    "id": "dev-34",
+    "type": "both",
+    "question": "How many P2 tickets missed their first response target?",
+    "sections": [
+      "support_sla.txt | First response targets > Targets by plan"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE priority = 'P2' AND first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+    ]
+  },
+  {
+    "id": "dev-35",
+    "type": "both",
+    "question": "How many tickets in total were escalated to the duty manager?",
+    "sections": [
+      "support_sla.txt | Escalation"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM tickets JOIN subscriptions USING(customer_id) WHERE first_response_minutes > CASE priority WHEN 'P1' THEN CASE plan_id WHEN 4 THEN 15 WHEN 3 THEN 30 WHEN 2 THEN 240 ELSE 480 END WHEN 'P2' THEN CASE plan_id WHEN 4 THEN 60 WHEN 3 THEN 120 WHEN 2 THEN 480 ELSE 1440 END WHEN 'P3' THEN CASE plan_id WHEN 4 THEN 240 WHEN 3 THEN 480 WHEN 2 THEN 1440 ELSE 2880 END ELSE 2880 END"
+    ]
+  },
+  {
+    "id": "dev-36",
+    "type": "both",
+    "question": "How many active customers keep their query history for at least a year?",
+    "sections": [
+      "product_handbook.txt | Data retention"
+    ],
+    "references": [
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3)",
+      "SELECT COUNT(*) FROM subscriptions WHERE status = 'active' AND plan_id IN (2, 3, 4)"
+    ]
+  },
+  {
+    "id": "dev-37",
+    "type": "both",
+    "question": "What is the total overdue amount on accounts that are read-only or suspended?",
+    "sections": [
+      "pricing_and_refund_policy.txt | Invoices and payment > Overdue invoices"
+    ],
+    "references": [
+      "SELECT SUM(amount_usd) FROM invoices WHERE status = 'overdue' AND julianday((SELECT today FROM clock)) - julianday(due_date) > 14"
+    ]
+  },
+  {
+    "id": "dev-38",
+    "type": "none",
+    "question": "What is the name of the Nimbus Analytics CEO?"
+  },
+  {
+    "id": "dev-39",
+    "type": "none",
+    "question": "Does Nimbus Analytics offer a discount for non-profit organisations?"
+  }
+]
