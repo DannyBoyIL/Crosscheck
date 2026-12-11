@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # uv hardlinks installed files from its cache on Linux. NLTK 3.10 refuses to open a data file with
+  # more than one link (a hardlink could point outside its data folder), and LlamaIndex's sentence
+  # splitter reads NLTK's stopwords from inside its own package. Copies have one link each.
+  UV_LINK_MODE: copy
+
 # check is free and deterministic: the browser tests use a fake agent, and the replay gate rescores
 # recorded answers. Only eval-gate calls OpenAI.
 
