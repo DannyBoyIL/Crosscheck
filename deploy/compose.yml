@@ -1,0 +1,30 @@
+# Production, on the EC2 instance it shares with Tally. Lives in ~/crosscheck on the server next to
+# .env (see docs/DEPLOY.md); the deploy job in CI copies this file there on every release.
+#
+# HTTPS is the server's front door, a separate project (github.com/DannyBoyIL/server-edge, ~/edge):
+# its Caddy reaches this container as "crosscheck" on the shared "edge" network.
+services:
+  crosscheck:
+    # latest is the newest main; TAG=<commit sha> rolls back to an earlier release.
+    image: ghcr.io/dannyboyil/crosscheck:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CROSSCHECK_DEMO_ACCESS_CODES: ${CROSSCHECK_DEMO_ACCESS_CODES:-}
+      CROSSCHECK_DEMO_PER_CODE_DAILY_CAP: ${CROSSCHECK_DEMO_PER_CODE_DAILY_CAP:-20}
+      CROSSCHECK_DEMO_DAILY_CAP: ${CROSSCHECK_DEMO_DAILY_CAP:-100}
+      CROSSCHECK_DEMO_REQUEST_ACCESS_URL: ${CROSSCHECK_DEMO_REQUEST_ACCESS_URL:-}
+    volumes:
+      - index:/app/var/index # the vector index, built on the first live question
+    # About 200 MB at its peak (measured); the cap keeps a leak from starving Tally.
+    mem_limit: 400m
+    networks:
+      edge:
+        aliases: [crosscheck] # the name the server's Caddy forwards to
+
+networks:
+  edge:
+    external: true # created once on the server: docker network create edge
+
+volumes:
+  index:

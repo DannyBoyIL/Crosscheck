@@ -77,7 +77,11 @@ export function HowItGotThere({ answer }: { answer: Answer }) {
 
       {answer.sql && <SqlBlock sql={answer.sql} />}
 
-      <p className="muted small">Answered in {answer.seconds} seconds.</p>
+      <p className="muted small">
+        {answer.recorded
+          ? `Recorded from a live run that took ${answer.seconds} seconds.`
+          : `Answered in ${answer.seconds} seconds.`}
+      </p>
     </div>
   );
 }

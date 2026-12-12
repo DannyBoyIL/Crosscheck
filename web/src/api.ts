@@ -29,6 +29,14 @@ export interface Answer {
   sources: Source[];
   sql: SqlResult | null;
   seconds: number;
+  /** A replayed example answer (demo mode), not a live call. */
+  recorded: boolean;
+}
+
+export interface DemoSettings {
+  demo: boolean;
+  live_enabled: boolean;
+  request_access_url: string | null;
 }
 
 export const QUESTION_MAX = 300;
@@ -48,12 +56,15 @@ export async function getExamples(): Promise<Example[]> {
   return response.ok ? response.json() : [];
 }
 
-export async function ask(question: string): Promise<Answer> {
-  const response = await fetch('/api/ask', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question }),
-  });
+export async function getDemoSettings(): Promise<DemoSettings> {
+  const response = await fetch('/api/demo');
+  return response.ok ? response.json() : { demo: false, live_enabled: true, request_access_url: null };
+}
+
+export async function ask(question: string, accessCode: string): Promise<Answer> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (accessCode) headers['X-Access-Code'] = accessCode;
+  const response = await fetch('/api/ask', { method: 'POST', headers, body: JSON.stringify({ question }) });
   if (!response.ok) throw new Error(await errorMessage(response));
   return response.json();
 }
