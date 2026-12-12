@@ -4,17 +4,32 @@ POST /api/ask answers one question and returns how it got there: the route, the 
 read, and the SQL it ran with the rows that came back. The UI shows all of it.
 """
 
+import logging
 import time
-from typing import Literal
+from typing import Annotated, Literal
 
 import openai
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from crosscheck import agent, config, database
+from crosscheck import agent, config, database, demo
 
 app = FastAPI(title="Crosscheck")
+log = logging.getLogger("uvicorn.error")  # uvicorn prints this one; docker compose logs shows it
+
+
+def _has_key() -> bool:
+    try:
+        config.resolve_api_key()
+    except RuntimeError:
+        return False
+    return True
+
+
+DEMO = demo.Settings.from_env()
+policy = demo.Policy(DEMO, live_enabled=_has_key())
+RECORDED = demo.load_recorded() if DEMO.enabled else {}
 
 QUESTION_MAX = 300
 
@@ -54,6 +69,7 @@ class AskResponse(BaseModel):
     sources: list[Source]
     sql: SqlResult | None
     seconds: float
+    recorded: bool = Field(default=False, description="a replayed example answer, not a live call")
 
 
 @app.get("/health")
@@ -66,10 +82,40 @@ def examples() -> list[dict[str, str]]:
     return EXAMPLES
 
 
+@app.get("/api/demo")
+def demo_settings() -> dict:
+    """What the page needs to know: whether typed questions need an access code, and where to ask."""
+    return {
+        "demo": DEMO.enabled,
+        "live_enabled": policy.live_enabled,
+        "request_access_url": DEMO.request_access_url,
+    }
+
+
+def visitor(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for")
+    if DEMO.trust_proxy and forwarded:
+        return forwarded.split(",")[-1].strip()  # the entry Caddy added; earlier ones can be forged
+    return request.client.host if request.client else "unknown"
+
+
 @app.post("/api/ask")
-def ask(request: AskRequest) -> AskResponse:
+def ask(
+    body: AskRequest,
+    request: Request,
+    access_code: Annotated[str | None, Header(alias="x-access-code")] = None,
+) -> AskResponse:
     # A plain def: FastAPI runs it in a worker thread, so a slow answer doesn't block other requests.
-    question = request.question.strip()
+    question = body.question.strip()
+    if DEMO.enabled:
+        try:
+            policy.check_rate(visitor(request))
+            if question in RECORDED:
+                return AskResponse(**{**RECORDED[question], "recorded": True})
+            by = policy.allow_live(access_code)
+        except demo.DemoError as error:
+            raise HTTPException(error.status, error.message) from error
+        log.info("live-question by=%s", by)
     start = time.perf_counter()
     try:
         database.ensure(config.DB_PATH)

@@ -135,3 +135,40 @@ def test_ask_waits_for_a_real_question(page: Page, base_url):
     page.get_by_label("Question", exact=True).fill("Why?!")
     expect(ask).to_be_enabled()
     expect(page.get_by_text(f"5/{api.QUESTION_MAX}")).to_be_visible()
+
+
+@pytest.fixture
+def public_demo(monkeypatch):
+    """The page as deployed: examples replay recordings, typed questions need a code."""
+    from crosscheck import demo
+
+    settings = demo.Settings(
+        enabled=True,
+        codes=tuple(demo.parse_access_codes("dana:dana-code-1")),
+        request_access_url="mailto:owner@example.com",
+    )
+    monkeypatch.setattr(api, "DEMO", settings)
+    monkeypatch.setattr(api, "policy", demo.Policy(settings, live_enabled=True))
+    monkeypatch.setattr(api, "RECORDED", demo.load_recorded())
+
+
+def test_in_the_public_demo_examples_replay_and_typed_questions_need_a_code(
+    page: Page, base_url, public_demo
+):
+    page.goto(base_url)
+    sql_example = api.EXAMPLES[1]["question"]
+
+    page.get_by_role("button", name=sql_example).click()
+    answer = page.get_by_role("region", name="Answer")
+    expect(answer.get_by_text("Recorded answer")).to_be_visible()
+    expect(page.get_by_label("Access code")).to_be_hidden()
+
+    page.get_by_label("Question", exact=True).fill(DOCS)
+    expect(page.get_by_role("link", name="Request one")).to_have_attribute("href", "mailto:owner@example.com")
+    page.get_by_role("button", name="Ask").click()
+    expect(page.get_by_role("alert")).to_contain_text("needs an access code")
+
+    page.get_by_label("Access code").fill("dana-code-1")
+    page.get_by_role("button", name="Ask").click()
+    expect(answer).to_contain_text("Annual plans can be refunded within 30 days.")
+    expect(answer.get_by_text("Recorded answer")).to_be_hidden()

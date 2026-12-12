@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What support options are available for Team plan customers?",
+    "answer": "Team customers can open tickets in the in-app help center or by emailing support@nimbus.example. They can also use live chat during business hours: Monday to Friday, 08:00 to 18:00 in their region (CET for the EU region and US Eastern time for the US region). Phone support is available only to Enterprise customers.",
+    "answerable": true,
+    "route": "docs",
+    "missing_from_db": [],
+    "sources": [
+      {
+        "file": "support_sla.txt",
+        "section": "Support channels",
+        "text": "All plans can open tickets in the in-app help center or by email to support@nimbus.example.  Live chat is available to Team, Business and Enterprise customers during business hours.  Phone support is available only to Enterprise customers.  Business hours are Monday to Friday, 08:00 to 18:00 in the customer's region, CET for the EU region and US Eastern time for the US region."
+      },
+      {
+        "file": "pricing_and_refund_policy.txt",
+        "section": "Plans and list prices > Plan overview",
+        "text": "Nimbus Analytics is sold in four plans.  Starter costs 29 USD per month and allows up to 3 seats.  Team costs 99 USD per month and allows up to 10 seats.  Business costs 399 USD per month and allows up to 50 seats.  Enterprise is priced per contract; the reference list price used for internal reporting is 1,500 USD per month, with unlimited seats."
+      },
+      {
+        "file": "support_sla.txt",
+        "section": "Uptime commitment > Uptime targets",
+        "text": "Nimbus commits to 99.95 percent monthly uptime for Enterprise and 99.9 percent for Business.  Starter and Team plans have no uptime commitment.  Uptime excludes scheduled maintenance announced at least 72 hours in advance, which is limited to 4 hours per month."
+      }
+    ],
+    "sql": null,
+    "seconds": 6.1,
+    "recorded": false
+  },
+  {
+    "question": "How many active subscriptions do we currently have?",
+    "answer": "We currently have 49 active subscriptions.",
+    "answerable": true,
+    "route": "sql",
+    "missing_from_db": [],
+    "sources": [],
+    "sql": {
+      "query": "SELECT COUNT(*) AS active_subscriptions\nFROM subscriptions\nWHERE status = 'active';",
+      "columns": [
+        "active_subscriptions"
+      ],
+      "rows": [
+        [
+          49
+        ]
+      ],
+      "error": null
+    },
+    "seconds": 6.1,
+    "recorded": false
+  },
+  {
+    "question": "Did support meet its quarterly satisfaction goal in Q2 2026?",
+    "answer": "No. Support\u2019s average satisfaction score in Q2 2026 was 3.98, below the quarterly goal of at least 4.2.",
+    "answerable": true,
+    "route": "both",
+    "missing_from_db": [
+      "quarterly satisfaction goal threshold"
+    ],
+    "sources": [
+      {
+        "file": "support_sla.txt",
+        "section": "Customer satisfaction",
+        "text": "After a ticket is closed the requester receives a one-question survey with a score from 1 to 5.  Scores of 1 or 2 are reviewed by a team lead within 3 business days.  The support team target is an average satisfaction score of at least 4.2 per quarter."
+      },
+      {
+        "file": "support_sla.txt",
+        "section": "Escalation",
+        "text": "If a first response target is missed, the ticket is escalated automatically to the duty manager.  Enterprise customers can also escalate directly to their named technical account manager.  Business customers can request an escalation through live chat.  Repeated misses for the same customer in one month trigger a review by the head of support."
+      },
+      {
+        "file": "support_sla.txt",
+        "section": "First response targets > Targets by plan",
+        "text": "The first response target is the time from ticket creation to the first reply by a human engineer.  Automated acknowledgements do not count.  For P1 tickets the target is 15 minutes on Enterprise, 30 minutes on Business, 4 hours on Team and 8 hours on Starter.  For P2 tickets the target is 1 hour on Enterprise, 2 hours on Business, 8 hours on Team and 24 hours on Starter.  For P3 tickets the target is 4 hours on Enterprise, 8 hours on Business, 24 hours on Team and 48 hours on Starter. "
+      }
+    ],
+    "sql": {
+      "query": "SELECT\n    'Q2 2026' AS quarter,\n    ROUND(AVG(csat), 2) AS average_satisfaction,\n    CASE WHEN AVG(csat) >= 4.2 THEN 'Yes' ELSE 'No' END AS met_goal\nFROM tickets\nWHERE opened_at >= '2026-04-01'\n  AND opened_at < '2026-07-01'\n  AND status = 'closed'\n  AND csat IS NOT NULL;",
+      "columns": [
+        "quarter",
+        "average_satisfaction",
+        "met_goal"
+      ],
+      "rows": [
+        [
+          "Q2 2026",
+          3.98,
+          "No"
+        ]
+      ],
+      "error": null
+    },
+    "seconds": 10.8,
+    "recorded": false
+  },
+  {
+    "question": "What is the name of the Nimbus Analytics CEO?",
+    "answer": "The context does not provide the name of the Nimbus Analytics CEO.",
+    "answerable": false,
+    "route": "docs",
+    "missing_from_db": [],
+    "sources": [
+      {
+        "file": "product_handbook.txt",
+        "section": "What Nimbus Analytics does",
+        "text": "Nimbus Analytics is a cloud business intelligence product.  Teams connect their data sources, build dashboards, and send scheduled reports by email or Slack.  Customers choose the EU region, hosted in Frankfurt, or the US region, hosted in Virginia, when they sign up; data never leaves the chosen region."
+      },
+      {
+        "file": "pricing_and_refund_policy.txt",
+        "section": "Scope",
+        "text": "This policy applies to all Nimbus Analytics subscriptions purchased directly from Nimbus Analytics Ltd.  Subscriptions bought through a reseller follow the reseller's terms.  Where this policy and a signed Enterprise order form disagree, the order form wins."
+      },
+      {
+        "file": "pricing_and_refund_policy.txt",
+        "section": "Plans and list prices > Plan overview",
+        "text": "Nimbus Analytics is sold in four plans.  Starter costs 29 USD per month and allows up to 3 seats.  Team costs 99 USD per month and allows up to 10 seats.  Business costs 399 USD per month and allows up to 50 seats. "
+      }
+    ],
+    "sql": null,
+    "seconds": 2.9,
+    "recorded": false
+  }
+]

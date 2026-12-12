@@ -1,0 +1,15 @@
+# Only what the image needs: pyproject.toml, uv.lock, src/, data/, web/. Never .env.
+.env
+.git
+.github
+.venv
+.ruff_cache
+.pytest_cache
+**/__pycache__
+var
+eval
+tests
+docs
+deploy
+web/node_modules
+web/dist

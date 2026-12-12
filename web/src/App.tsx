@@ -1,5 +1,13 @@
 import { type FormEvent, useEffect, useState } from 'react';
-import { type Answer, type Example, QUESTION_MAX, ask, getExamples } from './api';
+import {
+  type Answer,
+  type DemoSettings,
+  type Example,
+  QUESTION_MAX,
+  ask,
+  getDemoSettings,
+  getExamples,
+} from './api';
 import { HowItGotThere } from './HowItGotThere';
 
 const EXAMPLE_LABELS: Record<Example['route'], string> = {
@@ -9,16 +17,31 @@ const EXAMPLE_LABELS: Record<Example['route'], string> = {
   none: 'not in the sources',
 };
 
+const CODE_KEY = 'crosscheck-access-code';
+
 export function App() {
   const [question, setQuestion] = useState('');
   const [examples, setExamples] = useState<Example[]>([]);
+  const [demo, setDemo] = useState<DemoSettings | null>(null);
+  const [accessCode, setAccessCode] = useState(() => localStorage.getItem(CODE_KEY) ?? '');
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     getExamples().then(setExamples, () => setExamples([]));
+    getDemoSettings().then(setDemo, () => setDemo(null));
   }, []);
+
+  const isExample = examples.some((example) => example.question === question.trim());
+  // In the public demo, a typed question goes to OpenAI live and needs a personal access code.
+  const needsCode = demo?.demo === true && !isExample && question.trim().length > 0;
+
+  function changeCode(value: string) {
+    setAccessCode(value);
+    if (value) localStorage.setItem(CODE_KEY, value);
+    else localStorage.removeItem(CODE_KEY);
+  }
 
   async function submit(text: string) {
     const trimmed = text.trim();
@@ -27,7 +50,7 @@ export function App() {
     setError(null);
     setAnswer(null);
     try {
-      setAnswer(await ask(trimmed));
+      setAnswer(await ask(trimmed, accessCode.trim()));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Something went wrong. Try again.');
     } finally {
@@ -71,6 +94,28 @@ export function App() {
             }
           }}
         />
+        {needsCode && (
+          <div className="access">
+            {demo?.live_enabled ? (
+              <>
+                <label htmlFor="access-code">Access code</label>
+                <input
+                  id="access-code"
+                  type="password"
+                  autoComplete="off"
+                  value={accessCode}
+                  onChange={(event) => changeCode(event.target.value)}
+                />
+                <span className="muted small">
+                  Your own questions go to OpenAI live and need a personal code.{' '}
+                  {demo.request_access_url && <a href={demo.request_access_url}>Request one</a>}
+                </span>
+              </>
+            ) : (
+              <span className="muted small">This demo answers the example questions only.</span>
+            )}
+          </div>
+        )}
         <div className="row">
           <span className="muted small">
             {question.length}/{QUESTION_MAX}
@@ -110,7 +155,17 @@ export function App() {
       )}
       {answer && (
         <section className="card" aria-label="Answer">
-          {!answer.answerable && <span className="badge warn">Not in the sources</span>}
+          <div className="badges">
+            {answer.recorded && (
+              <span
+                className="badge"
+                title="Replayed from a real run of the pipeline: no model call, no cost"
+              >
+                Recorded answer
+              </span>
+            )}
+            {!answer.answerable && <span className="badge warn">Not in the sources</span>}
+          </div>
           <p className="answer">{answer.answer}</p>
           <HowItGotThere answer={answer} />
         </section>

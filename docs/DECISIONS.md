@@ -146,3 +146,28 @@ Same shape as Tally's gate, with one change for replays.
   is a set being tuned on. Held-out stays for checkpoints.
 - **What would change it:** a live gate that fails on noise more than once a month would need 5 runs
   per question, at about 13 cents.
+
+## The demo: on Tally's server, behind a shared front door (phase 5)
+
+- **Same server, second compose project.** No new AWS cost, and the measured peak (about 200 MB) fits
+  next to Tally on 1 GB with swap; the container is capped at 400 MB so a leak can't starve Tally.
+  Crosscheck is its own project in `~/crosscheck`, not a service in Tally's compose file: Tally's
+  deploy runs `up --remove-orphans`, which would delete anything it doesn't define.
+- **HTTPS is a third project, [server-edge](https://github.com/DannyBoyIL/server-edge).** Only one
+  process can hold ports 80 and 443, and that Caddy used to live in Tally's compose file. The first
+  plan kept it there and wrote Crosscheck's hostname into Tally's settings; that would have tied every
+  future app to Tally. Now Caddy is the server's front door, each app joins a Docker network named
+  `edge` under its name, and neither app knows the other. Moving Caddy cost a minute of downtime once.
+  Rejected: letting Caddy find apps through Docker labels (caddy-docker-proxy), which needs the
+  Docker socket mounted into a public-facing container, root on the server in practice.
+- **`crosscheck.<ip>.sslip.io`**: a hostname and certificate with no DNS to manage, like Tally's.
+- **Demo rules copied from Tally:** examples replay recorded answers for anyone; a typed question
+  needs a personal code, under a daily cap per code (20) and in total (100, about 5 cents); 20
+  questions a minute per address. The address is the last `X-Forwarded-For` entry, the one Caddy
+  added: earlier entries come from the visitor and can be forged.
+- **The database is built into the image**, so every container starts identical and read-only, with
+  no daily reset. The vector index needs the API key, so it is built on the first live question and
+  kept in a volume.
+- **A rounding rule came out of recording the examples:** the SQL step returned averages like
+  4.023255813953488. The prompt now asks for `ROUND(..., 2)`; the scorer allows 0.01, and the live
+  gate checks the change.

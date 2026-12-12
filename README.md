@@ -6,7 +6,7 @@ takes the target from the SLA document and the count from the database. Every an
 route, the document sections it cites, and the SQL it ran. Its quality is checked against hand-labeled
 ground truth in CI.
 
-> Status: phase 4, the page and its API run locally, and CI gates every change on the eval. The public demo is being built.
+> Status: phase 5, deployable: one Docker image, demo rules, CI deploys to the server shared with Tally.
 
 ## Highlights
 
@@ -57,6 +57,7 @@ held-out (30 questions, written for this phase) is scored only at checkpoints.
 - FastAPI
 - React 19, TypeScript, Vite
 - pytest, Playwright (pytest-playwright), Ruff, Prettier
+- Docker, Caddy (shared with Tally), AWS EC2
 - GitHub Actions
 
 ## Quick Start
@@ -104,7 +105,8 @@ src/crosscheck/
   gate.py             the CI gate: replay and live runs against the accepted baseline
   scoring.py          answer vs reference query, required facts
   cli.py              `crosscheck ask`, `eval`, `rescore`
-  api.py              POST /api/ask, GET /api/examples; serves the built page
+  api.py              POST /api/ask, GET /api/examples, GET /api/demo; serves the built page
+  demo.py             demo mode: recorded examples, access codes, daily caps, rate limit
 eval/
   questions/              dev.json and held_out.json: the labeled question sets
   baselines/              the accepted dev run the gate compares with
@@ -116,6 +118,10 @@ web/src/
   App.tsx             the question form, examples, the answer
   HowItGotThere.tsx   route, document sections, SQL and its rows
   api.ts              types and calls for the API
+data/demo/            the example answers the public demo replays
+deploy/               the server's compose file and .env example
+Dockerfile            one image: the API and the built page
+docs/DEPLOY.md        the demo's rules and the one-time server setup
 docs/DECISIONS.md     why each choice was made, and what would change it
 tests/                pytest tests, no API calls
   e2e/                the built page in Chromium, against the API with a fake agent
@@ -146,7 +152,7 @@ uv run --group report python eval/triad.py eval/runs/<run>.json
 
 ## CI/CD
 
-GitHub Actions runs two jobs on every push to `main` and every pull request:
+GitHub Actions runs these jobs on every push to `main` and every pull request:
 
 - **check** (free): builds the page, runs format checks, lint and all tests (browser tests included),
   then the eval gate on recorded answers: the accepted baseline's answers scored again with today's
@@ -157,6 +163,11 @@ GitHub Actions runs two jobs on every push to `main` and every pull request:
   locked dependencies), or by hand. A metric may drop by the baseline's own run-to-run spread or one
   question, whichever is larger; an invented answer to an unanswerable question fails in any run,
   and retrieval hit@3 must stay at 90% or more.
+- **image**: the production image, built for arm64; on `main` pushed to `ghcr.io/dannyboyil/crosscheck`.
+- **deploy** (on `main`, once the others pass): copies `deploy/compose.yml` to the server and restarts
+  on the new image. Setup and demo rules: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+The eval gate by hand:
 
 ```bash
 uv run crosscheck gate --replay            # free

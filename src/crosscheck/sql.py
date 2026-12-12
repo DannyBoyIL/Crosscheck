@@ -30,6 +30,7 @@ Write ONE SQLite SELECT query that answers the question. Rules:
 - Only use tables and columns from the schema.
 - Dates are ISO text ('2026-03-01', '2026-03-01 14:05'): compare them as strings or with date().
 - Join through customer_id / plan_id; plan names live in plans.name.
+- Round averages, ratios and percentages to 2 decimals with ROUND(..., 2): a person reads the result.
 - The views (plan_features, subscription_dates, invoice_aging, ticket_sla) already apply the
   company's documented rules. When a view has a column for a condition in the question, filter
   on that column instead of re-deriving the rule from plan names, dates or thresholds.
