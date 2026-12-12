@@ -9,17 +9,23 @@ Safety, in order of what actually protects you:
     1. The read-only connection. Even a perfect prompt injection cannot write through it.
     2. is_single_select rejects anything but one SELECT/WITH statement before it runs.
        A string check is easy to fool, so it is a seatbelt, not the lock.
-    3. MAX_ROWS: a SELECT * on a big table should not flood the LLM's context.
+    3. Limits on the connection: a query that runs past QUERY_SECONDS is interrupted, and no value
+       may grow past MAX_VALUE_BYTES. A read-only SELECT can still be expensive (a recursive CTE
+       that never ends, randomblob(10**9)); on a 1 GB server that would take the demo down.
+    4. MAX_ROWS: a SELECT * on a big table should not flood the LLM's context.
 """
 
 import re
 import sqlite3
+import time
 from functools import cache
 from pathlib import Path
 
 from crosscheck import config
 
 MAX_ROWS = 50
+QUERY_SECONDS = 2.0
+MAX_VALUE_BYTES = 1_000_000
 
 PROMPT = """You write SQLite queries for a SaaS company's database.
 
@@ -45,6 +51,9 @@ Reply with the SQL only, no explanation, no code fences."""
 def connect_read_only(path: Path | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(f"file:{path or config.DB_PATH}?mode=ro", uri=True)
     conn.execute("PRAGMA query_only = ON")  # second lock, in case the file mode is ever changed
+    conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_VALUE_BYTES)
+    deadline = time.monotonic() + QUERY_SECONDS
+    conn.set_progress_handler(lambda: time.monotonic() > deadline, 10_000)  # True interrupts
     return conn
 
 

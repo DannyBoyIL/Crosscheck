@@ -4,6 +4,7 @@ import {
   type DemoSettings,
   type Example,
   QUESTION_MAX,
+  accessRequestHref,
   ask,
   getDemoSettings,
   getExamples,
@@ -108,7 +109,9 @@ export function App() {
                 />
                 <span className="muted small">
                   Your own questions go to OpenAI live and need a personal code.{' '}
-                  {demo.request_access_url && <a href={demo.request_access_url}>Request one</a>}
+                  {demo.request_access_url && (
+                    <a href={accessRequestHref(demo.request_access_url)}>Request one</a>
+                  )}
                 </span>
               </>
             ) : (

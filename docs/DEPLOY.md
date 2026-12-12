@@ -27,7 +27,8 @@ day by default.
   the examples only.
 - 20 questions a minute per visitor address.
 - Visitors ask for a code through `CROSSCHECK_DEMO_REQUEST_ACCESS_URL`. To grant one: add
-  `name:code` to `~/crosscheck/.env` (code: `openssl rand -hex 6`), run `docker compose up -d`, send
+  `name:code` to `~/crosscheck/.env` (code: `openssl rand -hex 6`; never a `$`, which Docker Compose
+  reads as a variable), run `docker compose up -d`, send
   the code. To revoke: remove it and restart the same way. Who asked live, and when:
   `docker compose logs crosscheck | grep live-question`.
 - The database is read-only and the same in every container, so nothing needs a daily reset.

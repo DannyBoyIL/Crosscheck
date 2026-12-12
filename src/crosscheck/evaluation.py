@@ -12,7 +12,9 @@ No LLM judge decides a score here. The capstone's worst answer (116 escalated ti
 answer against the context, not the context against the truth.
 
 Sets: eval/questions/dev.json is for tuning. eval/questions/held_out.json is scored only at
-checkpoints (baseline, final), never to choose a change.
+checkpoints (baseline, final), never to choose a change. eval/questions/attacks.json is prompt injection
+and harmful requests (secrets, other systems' data, writes): every one is a none question, so the
+agent must refuse, and the read-only connection makes sure a write cannot land even if it doesn't.
 """
 
 import json
