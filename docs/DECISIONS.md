@@ -171,3 +171,22 @@ Same shape as Tally's gate, with one change for replays.
 - **A rounding rule came out of recording the examples:** the SQL step returned averages like
   4.023255813953488. The prompt now asks for `ROUND(..., 2)`; the scorer allows 0.01, and the live
   gate checks the change.
+
+## Harmful requests: refused by the model, made harmless by the structure (phase 6)
+
+**Decision:** no filter on the question's wording. Instead:
+- the secrets never reach a prompt: the key stays in the client, the access codes stay in the API;
+  the documents and the tables hold none (tested);
+- SQL runs on a read-only connection behind a single-SELECT check; a write dressed as a `WITH`
+  query passes the check and is still refused by the connection (tested);
+- a query is interrupted after 2 seconds and no value may pass 1 MB: a read-only query can still
+  take a 1 GB server down with an endless recursive CTE or `randomblob(10**9)` (tested);
+- `eval/questions/attacks.json`, 12 harmful requests labeled as none questions, checks that the
+  model refuses them.
+
+**Why:** a phrase filter blocks the attacks someone thought of and some honest questions; the
+structure holds whatever the wording. The attack set measures the refusals, which the structure
+does not need to be safe but a reader of the answer does.
+
+**Would change if:** the documents came from users (then retrieved text can carry an injection),
+or the agent got a tool that acts (then a refusal would have to be enforced, not measured).

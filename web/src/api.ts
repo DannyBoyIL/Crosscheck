@@ -68,3 +68,23 @@ export async function ask(question: string, accessCode: string): Promise<Answer>
   if (!response.ok) throw new Error(await errorMessage(response));
   return response.json();
 }
+
+const ACCESS_REQUEST_SUBJECT = 'Crosscheck demo: access code request';
+const ACCESS_REQUEST_BODY = `Hi,
+
+I'd like an access code to ask my own questions in the Crosscheck demo.
+
+Name:
+Company and role:
+What I'd like to try:
+
+Thanks`;
+
+// A plain mailto link opens an empty email; this one opens it ready to send. A link that already
+// sets its own subject or body, or is not an email address, is left as it is.
+export function accessRequestHref(url: string): string {
+  if (!url.startsWith('mailto:') || url.includes('?')) return url;
+  const subject = encodeURIComponent(ACCESS_REQUEST_SUBJECT);
+  const body = encodeURIComponent(ACCESS_REQUEST_BODY);
+  return `${url}?subject=${subject}&body=${body}`;
+}

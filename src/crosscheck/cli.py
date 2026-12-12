@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> None:
     ask = commands.add_parser("ask", help="answer one question (calls the OpenAI API)")
     ask.add_argument("question")
     evaluate = commands.add_parser("eval", help="score a labeled question set (calls the OpenAI API)")
-    evaluate.add_argument("set", choices=["dev", "held_out"])
+    evaluate.add_argument("set", choices=["dev", "held_out", "attacks"])
     evaluate.add_argument(
         "--runs", type=int, default=1, help="runs per question (the answers vary run to run)"
     )

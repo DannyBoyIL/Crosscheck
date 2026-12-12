@@ -5,6 +5,7 @@ Build the page first: cd web && pnpm install && pnpm build. Without web/dist the
 
 import threading
 import time
+from urllib.parse import parse_qs
 
 import httpx
 import openai
@@ -164,7 +165,11 @@ def test_in_the_public_demo_examples_replay_and_typed_questions_need_a_code(
     expect(page.get_by_label("Access code")).to_be_hidden()
 
     page.get_by_label("Question", exact=True).fill(DOCS)
-    expect(page.get_by_role("link", name="Request one")).to_have_attribute("href", "mailto:owner@example.com")
+    request = page.get_by_role("link", name="Request one").get_attribute("href")
+    to, _, query = request.partition("?")
+    assert to == "mailto:owner@example.com"
+    assert parse_qs(query)["subject"] == ["Crosscheck demo: access code request"]
+    assert "What I'd like to try:" in parse_qs(query)["body"][0]
     page.get_by_role("button", name="Ask").click()
     expect(page.get_by_role("alert")).to_contain_text("needs an access code")
 

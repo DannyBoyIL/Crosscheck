@@ -80,7 +80,7 @@ def test_summary_counts_rates_by_type():
     assert summary["all"]["cost_per_answer"] == pytest.approx(0.0030002)
 
 
-@pytest.mark.parametrize("set_name", ["dev", "held_out"])
+@pytest.mark.parametrize("set_name", ["dev", "held_out", "attacks"])
 def test_question_sets_are_well_formed(set_name):
     """Every label points at something real: sections exist, facts are in them, references run."""
     sections = {
