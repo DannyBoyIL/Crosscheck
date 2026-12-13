@@ -144,6 +144,12 @@ export function App() {
             ))}
           </div>
         )}
+        {demo?.demo && demo.live_enabled && demo.request_access_url && !needsCode && (
+          <p className="muted small request">
+            Want to ask your own questions?{' '}
+            <a href={accessRequestHref(demo.request_access_url)}>Request an access code</a>
+          </p>
+        )}
       </form>
 
       {loading && (

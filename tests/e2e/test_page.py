@@ -158,6 +158,8 @@ def test_in_the_public_demo_examples_replay_and_typed_questions_need_a_code(
 ):
     page.goto(base_url)
     sql_example = api.EXAMPLES[1]["question"]
+    # Before anything is typed, the page already says how to get a code.
+    expect(page.get_by_role("link", name="Request an access code")).to_be_visible()
 
     page.get_by_role("button", name=sql_example).click()
     answer = page.get_by_role("region", name="Answer")
@@ -166,6 +168,7 @@ def test_in_the_public_demo_examples_replay_and_typed_questions_need_a_code(
 
     page.get_by_label("Question", exact=True).fill(DOCS)
     request = page.get_by_role("link", name="Request one").get_attribute("href")
+    expect(page.get_by_role("link", name="Request an access code")).to_be_hidden()  # one link at a time
     to, _, query = request.partition("?")
     assert to == "mailto:owner@example.com"
     assert parse_qs(query)["subject"] == ["Crosscheck demo: access code request"]
