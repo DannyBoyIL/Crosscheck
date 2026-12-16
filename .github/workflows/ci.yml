@@ -122,6 +122,7 @@ jobs:
 
   # Releases main to the demo server once everything passed. Skipped until the DEPLOY_HOST repository
   # variable is set; setup in docs/DEPLOY.md.
+  # The server's disk is small, so the replaced image is removed; a rollback pulls it again.
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
     needs: [check, eval-gate, image]
@@ -141,4 +142,4 @@ jobs:
           ssh -i ~/.ssh/deploy "ubuntu@$HOST" "mkdir -p crosscheck"
           scp -i ~/.ssh/deploy deploy/compose.yml "ubuntu@$HOST:crosscheck/"
           ssh -i ~/.ssh/deploy "ubuntu@$HOST" \
-            "cd crosscheck && docker compose pull && docker compose up -d --remove-orphans"
+            "cd crosscheck && docker compose pull && docker compose up -d --remove-orphans && docker image prune -f"
